@@ -7,12 +7,12 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QNWFCMFG83"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
 
     gtag('config', 'G-QNWFCMFG83');
   </script>
-  
+
   <!-- SEO & Meta Tags -->
   <title>SciVault - Plateforme Scientifique & Archives de Recherche</title>
   <meta name="description"
@@ -32,7 +32,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-compat.js"></script>
-
+  <!-- PDF.js - SciVault PDF Reader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- Google Fonts & FontAwesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +93,7 @@
       appId: "1:259522826550:web:3ba74241e9d882c2736397"
     };
 
+    const SCIVAULT_WORKER_URL = "https://scivault-drive-proxy.abouhamzakhalil465.workers.dev";
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
@@ -305,7 +307,7 @@
 
 
     /* ===== SciVault ncement Bar ===== */
-    .scivault-announcement-wrap{
+    .scivault-announcement-wrap {
       display: flex;
       justify-content: center;
       padding: 12px 16px;
@@ -375,7 +377,7 @@
       animation-delay: 0.5s;
     }
 
-    .scivault-announcement-text{
+    .scivault-announcement-text {
       margin: 0;
       color: #e2e8f0;
       font-size: 12px;
@@ -417,7 +419,7 @@
         padding: 8px 10px 0;
       }
 
-      .scivault-announcement{
+      .scivault-announcement {
         gap: 9px;
         padding: 8px 12px;
       }
@@ -1241,7 +1243,6 @@
   </div>
   <!-- ===== End Announcement ===== -->
 
-  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
 
 
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -1683,6 +1684,121 @@
       </div>
     </div>
 
+
+    <!-- SciVault Full Page PDF Reader -->
+    <div id="sciVaultPdfReader" class="hidden fixed inset-0 z-[100] bg-slate-950 flex-col">
+
+      <!-- Reader Toolbar -->
+      <header class="flex flex-wrap items-center justify-between gap-3
+                 border-b border-slate-800 bg-slate-900 p-3">
+
+        <div class="flex min-w-0 items-center gap-3">
+          <button type="button" onclick="closeSciVaultReader()" class="rounded-lg bg-slate-800 px-3 py-2 text-white">
+            <i class="fa-solid fa-arrow-left mr-1"></i>
+            Retour
+          </button>
+
+          <h2 id="sciVaultReaderTitle" class="truncate text-sm font-semibold text-white">
+            PDF Reader
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+
+          <button type="button" onclick="changeReaderZoom(-0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+            aria-label="Zoom arrière">
+            <i class="fa-solid fa-minus"></i>
+          </button>
+
+          <span id="sciVaultReaderZoom" class="min-w-[55px] text-center text-xs text-slate-300">
+            100%
+          </span>
+
+          <button type="button" onclick="changeReaderZoom(0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+            aria-label="Zoom avant">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+
+          <span class="mx-1 h-6 border-l border-slate-700"></span>
+
+          <button type="button" onclick="changeReaderPage(-1)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+            aria-label="Page précédente">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <span id="sciVaultReaderPage" class="whitespace-nowrap text-xs text-slate-300">
+            0 / 0
+          </span>
+
+          <button type="button" onclick="changeReaderPage(1)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+            aria-label="Page suivante">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+        </div>
+      </header>
+
+      <!-- PDF Content -->
+      <main id="sciVaultReaderContent" class="flex-1 overflow-auto bg-slate-800 p-4 text-center">
+
+        <p class="py-12 text-sm text-slate-300">
+          Chargement du document...
+        </p>
+
+      </main>
+
+    </div>
+
+
+    <!-- SciVault Google Drive Browser -->
+    <div id="driveBrowserModal"
+      class="fixed inset-0 z-[80] hidden items-start justify-center bg-slate-950/90 backdrop-blur-md p-0"      role="dialog" aria-modal="true" aria-labelledby="driveBrowserTitle">
+      <div
+        class="glass-card w-full max-w-5xl max-h-[94vh] overflow-hidden rounded-3xl border border-amber-500/30 flex flex-col">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
+          <div class="min-w-0">
+            <h2 id="driveBrowserTitle" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-brands fa-google-drive text-amber-400"></i> Bibliothèque Google Drive
+            </h2>
+            <p id="driveBrowserBreadcrumb" class="mt-1 text-xs text-slate-400 truncate">Chargement...</p>
+          </div>
+          <button type="button" onclick="closeDriveBrowser()"
+            class="shrink-0 rounded-xl border border-slate-700 px-3 py-2 text-slate-300 hover:text-white hover:border-slate-500"
+            aria-label="Fermer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+          <button id="driveBackButton" type="button" onclick="goBackDriveFolder()" disabled
+            class="rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+          </button>
+          <span id="driveItemCount" class="text-xs text-slate-500"> </span>
+        </div>
+
+        <div id="driveFolderPanel" class="min-h-[260px] overflow-y-auto p-4 sm:p-5 custom-scrollbar">
+          <div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>
+            Chargement des fichiers...</div>
+        </div>
+
+        <div id="drivePdfPanel" class="hidden min-h-0 flex-1 flex-col">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+            <p id="drivePdfTitle" class="truncate text-sm font-semibold text-white"></p>
+            <div class="flex shrink-0 items-center gap-2">
+              <a id="drivePdfOpenOriginal" href="#" target="_blank" rel="noopener noreferrer"
+                class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white">Ouvrir à part</a>
+              <button type="button" onclick="closeDrivePdfPreview()"
+                class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white"><i
+                  class="fa-solid fa-arrow-left mr-1"></i> Fichiers</button>
+            </div>
+          </div>
+          <iframe id="drivePdfFrame" title="Aperçu du document PDF" class="w-full flex-1 bg-slate-900"
+            style="min-height:55vh" allow="autoplay" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
     <!-- JavaScript Firestore Logic -->
     <script>
 
@@ -1695,6 +1811,299 @@
       let activeInstitution = 'all';
       let showBookmarksOnly = false;
       let bookmarkedIds = new Set();
+
+
+      // ==========================================
+      // SCIVAULT — GOOGLE DRIVE FOLDER BROWSER
+      // ==========================================
+      let driveFolderStack = [];
+      let driveRootTitle = 'Google Drive';
+      let driveCurrentFiles = [];
+
+      // ==========================================
+      // SCIVAULT — PDF READER STATE
+      // ==========================================
+      let sciVaultPdfDocument = null;
+      let sciVaultPdfPage = 1;
+      let sciVaultPdfScale = 1;
+      let sciVaultPdfRenderTask = null;
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+      function getDriveId(value) {
+        if (!value) return null;
+        const input = String(value).trim();
+        const patterns = [
+          /\/folders\/([a-zA-Z0-9_-]+)/,
+          /\/file\/d\/([a-zA-Z0-9_-]+)/,
+          /[?&]id=([a-zA-Z0-9_-]+)/
+        ];
+        for (const pattern of patterns) {
+          const match = input.match(pattern);
+          if (match) return match[1];
+        }
+        if (/^[a-zA-Z0-9_-]{10,}$/.test(input)) return input;
+        return null;
+      }
+
+      function escapeDriveText(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+      }
+
+      function showDriveBrowserMessage(message, isError = false) {
+        const panel = document.getElementById('driveFolderPanel');
+        panel.innerHTML = `
+          <div class="py-12 text-center">
+            <i class="fa-solid ${isError ? 'fa-triangle-exclamation text-rose-400' : 'fa-folder-open text-slate-500'} text-3xl mb-3"></i>
+            <p class="text-sm ${isError ? 'text-rose-300' : 'text-slate-400'}">${escapeDriveText(message)}</p>
+          </div>`;
+        document.getElementById('driveItemCount').textContent = '';
+      }
+
+      async function listDriveFolder(folderId) {
+        const params = new URLSearchParams({ folderId });
+
+        const response = await fetch(
+          `${SCIVAULT_WORKER_URL}/drive?${params.toString()}`
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.error) {
+          throw new Error(data.error || `HTTP ${response.status}`);
+        }
+
+        return (data.files || [])
+          .filter(file =>
+            file.mimeType === 'application/vnd.google-apps.folder' ||
+            file.mimeType === 'application/pdf'
+          )
+          .sort((a, b) => {
+            const aFolder = a.mimeType === 'application/vnd.google-apps.folder';
+            const bFolder = b.mimeType === 'application/vnd.google-apps.folder';
+
+            if (aFolder !== bFolder) return aFolder ? -1 : 1;
+
+            return (a.name || '').localeCompare(b.name || '', 'fr');
+          });
+      }
+
+      function updateDriveBreadcrumb() {
+        const breadcrumb = document.getElementById('driveBrowserBreadcrumb');
+        breadcrumb.textContent = [driveRootTitle, ...driveFolderStack.slice(1).map(item => item.name)].join(' / ');
+        document.getElementById('driveBackButton').disabled = driveFolderStack.length <= 1;
+      }
+
+      async function loadDriveFolder() {
+        const current = driveFolderStack[driveFolderStack.length - 1];
+        if (!current) return;
+        document.getElementById('drivePdfPanel').classList.add('hidden');
+        document.getElementById('driveFolderPanel').classList.remove('hidden');
+        document.getElementById('driveFolderPanel').innerHTML = '<div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement...</div>';
+        document.getElementById('driveItemCount').textContent = '';
+        updateDriveBreadcrumb();
+        try {
+          driveCurrentFiles = await listDriveFolder(current.id);
+          const panel = document.getElementById('driveFolderPanel');
+          if (!driveCurrentFiles.length) {
+            showDriveBrowserMessage('Ce dossier ne contient aucun PDF ou sous-dossier accessible.');
+            return;
+          }
+          document.getElementById('driveItemCount').textContent = `${driveCurrentFiles.length} élément(s)`;
+          panel.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${driveCurrentFiles.map(file => {
+            const isFolder = file.mimeType === 'application/vnd.google-apps.folder';
+            const icon = isFolder ? 'fa-folder text-amber-400' : 'fa-file-pdf text-rose-400';
+            const label = isFolder ? 'Dossier' : 'Document PDF';
+            return `<button type="button" data-drive-id="${escapeDriveText(file.id)}" data-drive-name="${escapeDriveText(file.name)}" data-drive-kind="${isFolder ? 'folder' : 'pdf'}" class="drive-browser-item flex min-w-0 items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-left hover:border-cyan-500/50 hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid ${icon} text-2xl shrink-0"></i>
+              <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-slate-200">${escapeDriveText(file.name)}</span><span class="mt-1 block text-[11px] text-slate-500">${label}</span></span>
+              <i class="fa-solid ${isFolder ? 'fa-chevron-right' : 'fa-eye'} text-xs text-slate-500"></i>
+            </button>`;
+          }).join('')}</div>`;
+          panel.querySelectorAll('.drive-browser-item').forEach(button => {
+            button.addEventListener('click', () => {
+              const id = button.dataset.driveId;
+              const name = button.dataset.driveName;
+              if (button.dataset.driveKind === 'folder') openDriveFolder(id, name);
+              else openDrivePdf(id, name);
+            });
+          });
+        } catch (error) {
+          console.error('Erreur Google Drive SciVault :', error);
+          showDriveBrowserMessage(`Impossible de charger ce dossier : ${error.message}. Vérifiez que le dossier et ses fichiers sont partagés avec les personnes autorisées.`, true);
+        }
+      }
+
+      function openDriveBrowser(driveUrl) {
+        const folderId = getDriveId(driveUrl);
+        const modal = document.getElementById('driveBrowserModal');
+        if (!folderId) {
+          alert('Lien Google Drive invalide. Utilisez un lien de dossier Google Drive.');
+          return;
+        }
+        driveRootTitle = 'Google Drive';
+        driveFolderStack = [{ id: folderId, name: driveRootTitle }];
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        loadDriveFolder();
+      }
+
+      function openDriveFolder(folderId, folderName) {
+        driveFolderStack.push({ id: folderId, name: folderName });
+        loadDriveFolder();
+      }
+
+      function goBackDriveFolder() {
+        if (driveFolderStack.length > 1) {
+          driveFolderStack.pop();
+          loadDriveFolder();
+        }
+      }
+
+
+      async function openSciVaultReader(fileId, fileName) {
+        const reader = document.getElementById('sciVaultPdfReader');
+        const content = document.getElementById('sciVaultReaderContent');
+
+        reader.classList.remove('hidden');
+        reader.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        document.getElementById('sciVaultReaderTitle').textContent = fileName;
+        content.innerHTML = `
+    <p class="py-12 text-sm text-slate-300">
+      <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+      Chargement du document...
+    </p>`;
+
+        try {
+          const pdfUrl =
+            `${SCIVAULT_WORKER_URL}/pdf?id=${encodeURIComponent(fileId)}`;
+
+          sciVaultPdfDocument = await pdfjsLib.getDocument({
+            url: pdfUrl
+          }).promise;
+
+          sciVaultPdfPage = 1;
+          sciVaultPdfScale = 1;
+
+          await renderSciVaultPdfPage();
+        } catch (error) {
+          console.error('SciVault PDF Reader:', error);
+          content.innerHTML = `
+      <p class="py-12 text-rose-300">
+        Impossible de charger le PDF : ${escapeDriveText(error.message)}
+      </p>`;
+        }
+      }
+
+      async function renderSciVaultPdfPage() {
+        if (!sciVaultPdfDocument) return;
+
+        if (sciVaultPdfRenderTask) {
+          try {
+            sciVaultPdfRenderTask.cancel();
+            await sciVaultPdfRenderTask.promise;
+          } catch (error) {
+            // Annulation normale lors du changement de page ou zoom
+          }
+          sciVaultPdfRenderTask = null;
+        }
+
+        const page = await sciVaultPdfDocument.getPage(sciVaultPdfPage);
+        const viewport = page.getViewport({ scale: sciVaultPdfScale });
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        canvas.className = 'mx-auto mb-5 max-w-full shadow-xl';
+        const content = document.getElementById('sciVaultReaderContent');
+        content.innerHTML = '';
+        content.appendChild(canvas);
+
+        document.getElementById('sciVaultReaderZoom').textContent =
+          `${Math.round(sciVaultPdfScale * 100)}%`;
+
+        document.getElementById('sciVaultReaderPage').textContent =
+          `${sciVaultPdfPage} / ${sciVaultPdfDocument.numPages}`;
+
+        sciVaultPdfRenderTask = page.render({
+          canvasContext: context,
+          viewport
+        });
+
+        await sciVaultPdfRenderTask.promise;
+      }
+
+      function changeReaderZoom(delta) {
+        if (!sciVaultPdfDocument) return;
+
+        sciVaultPdfScale = Math.min(
+          3,
+          Math.max(0.5, sciVaultPdfScale + delta)
+        );
+
+        renderSciVaultPdfPage().catch(console.error);
+      }
+
+      function changeReaderPage(delta) {
+        if (!sciVaultPdfDocument) return;
+
+        const nextPage = sciVaultPdfPage + delta;
+
+        if (nextPage < 1 || nextPage > sciVaultPdfDocument.numPages) return;
+
+        sciVaultPdfPage = nextPage;
+        renderSciVaultPdfPage().catch(console.error);
+      }
+
+      async function closeSciVaultReader() {
+        if (sciVaultPdfRenderTask) {
+          try {
+            sciVaultPdfRenderTask.cancel();
+          } catch (error) { }
+          sciVaultPdfRenderTask = null;
+        }
+
+        if (sciVaultPdfDocument) {
+          try {
+            await sciVaultPdfDocument.destroy();
+          } catch (error) { }
+          sciVaultPdfDocument = null;
+        }
+
+        document.getElementById('sciVaultPdfReader').classList.add('hidden');
+        document.getElementById('sciVaultPdfReader').classList.remove('flex');
+        document.getElementById('sciVaultReaderContent').innerHTML = '';
+        document.body.style.overflow = 'hidden';
+      }
+
+
+      function openDrivePdf(fileId, fileName) {
+        openSciVaultReader(fileId, fileName);
+      }
+
+
+      function closeDrivePdfPreview() {
+        document.getElementById('drivePdfFrame').src = 'about:blank';
+        document.getElementById('drivePdfPanel').classList.add('hidden');
+        document.getElementById('driveFolderPanel').classList.remove('hidden');
+      }
+
+      function closeDriveBrowser() {
+        closeDrivePdfPreview();
+        const modal = document.getElementById('driveBrowserModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        driveFolderStack = [];
+      }
 
 
       try {
@@ -2070,7 +2479,7 @@ ${isAdminLoggedIn ? `
           </div>
           <div class="pt-4 border-t border-slate-800 flex items-center gap-2">
             ${art.pdfUrl ? `<a href="${art.pdfUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-all"><i class="fa-solid fa-file-pdf"></i>PDF</a>` : ''}
-            ${art.driveUrl ? `<a href="${art.driveUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500 hover:text-slate-950 transition-all"><i class="fa-brands fa-google-drive"></i>Drive</a>` : ''}
+            ${art.driveUrl ? `<button type="button" data-drive-url="${escapeDriveText(art.driveUrl)}" onclick="openDriveBrowser(this.dataset.driveUrl)" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500 hover:text-slate-950 transition-all"><i class="fa-brands fa-google-drive"></i>Drive</button>` : ''}
             ${art.externalUrl ? `<a href="${art.externalUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500 hover:text-slate-950 transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i>Source</a>` : ''}
           </div>
         </div>
@@ -2110,23 +2519,23 @@ ${isAdminLoggedIn ? `
           articles.map(art => art.institution).filter(Boolean)
         )];
 
-           levelSelect.innerHTML = `
+        levelSelect.innerHTML = `
             <option value="all">Tous les niveaux</option>
             ${levels.map(level => `
               <option value="${level}">${level}</option>
             `).join('')}
           `;
 
-           institutionSelect.innerHTML = `
+        institutionSelect.innerHTML = `
             <option value="all">Tous les établissements</option>
             ${institutions.map(institution => `
               <option value="${institution}">${institution}</option>
             `).join('')}
           `;
 
-          levelSelect.value = levels.includes(previousLevel) ? previousLevel : 'all';
+        levelSelect.value = levels.includes(previousLevel) ? previousLevel : 'all';
 
-          institutionSelect.value = institutions.includes(previousInstitution) ? previousInstitution : 'all';
+        institutionSelect.value = institutions.includes(previousInstitution) ? previousInstitution : 'all';
       }
 
       function toggleCustomDomainInput() {
@@ -2220,9 +2629,9 @@ ${isAdminLoggedIn ? `
         searchQuery = document.getElementById('searchInput').value;
         activeLevel = document.getElementById('levelFilter').value;
         activeInstitution = document.getElementById('institutionFilter').value;
-      
+
         renderArticles();
-      }      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      } function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
       function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
       // Interactive Canvas Particles Implementation
