@@ -92,6 +92,8 @@
       appId: "1:259522826550:web:3ba74241e9d882c2736397"
     };
 
+    const GOOGLE_DRIVE_API_KEY = "AIzaSyDoc61IZzbuBZBa6y9W-VOwFfyJxQwIlC4";
+
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
@@ -1683,6 +1685,45 @@
       </div>
     </div>
 
+    <!-- SciVault Google Drive Browser -->
+    <div id="driveBrowserModal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="driveBrowserTitle">
+      <div class="glass-card w-full max-w-5xl max-h-[94vh] overflow-hidden rounded-3xl border border-amber-500/30 flex flex-col">
+        <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
+          <div class="min-w-0">
+            <h2 id="driveBrowserTitle" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-brands fa-google-drive text-amber-400"></i> Bibliothèque Google Drive
+            </h2>
+            <p id="driveBrowserBreadcrumb" class="mt-1 text-xs text-slate-400 truncate">Chargement...</p>
+          </div>
+          <button type="button" onclick="closeDriveBrowser()" class="shrink-0 rounded-xl border border-slate-700 px-3 py-2 text-slate-300 hover:text-white hover:border-slate-500" aria-label="Fermer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+          <button id="driveBackButton" type="button" onclick="goBackDriveFolder()" disabled class="rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+          </button>
+          <span id="driveItemCount" class="text-xs text-slate-500"> </span>
+        </div>
+
+        <div id="driveFolderPanel" class="min-h-[260px] overflow-y-auto p-4 sm:p-5 custom-scrollbar">
+          <div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement des fichiers...</div>
+        </div>
+
+        <div id="drivePdfPanel" class="hidden min-h-0 flex-1 flex-col">
+          <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+            <p id="drivePdfTitle" class="truncate text-sm font-semibold text-white"></p>
+            <div class="flex shrink-0 items-center gap-2">
+              <a id="drivePdfOpenOriginal" href="#" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white">Ouvrir à part</a>
+              <button type="button" onclick="closeDrivePdfPreview()" class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Fichiers</button>
+            </div>
+          </div>
+          <iframe id="drivePdfFrame" title="Aperçu du document PDF" class="w-full flex-1 bg-slate-900" style="min-height:55vh" allow="autoplay" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
     <!-- JavaScript Firestore Logic -->
     <script>
 
@@ -1695,6 +1736,177 @@
       let activeInstitution = 'all';
       let showBookmarksOnly = false;
       let bookmarkedIds = new Set();
+
+
+      // ==========================================
+      // SCIVAULT — GOOGLE DRIVE FOLDER BROWSER
+      // ==========================================
+      let driveFolderStack = [];
+      let driveRootTitle = 'Google Drive';
+      let driveCurrentFiles = [];
+
+      function getDriveId(value) {
+        if (!value) return null;
+        const input = String(value).trim();
+        const patterns = [
+          /\/folders\/([a-zA-Z0-9_-]+)/,
+          /\/file\/d\/([a-zA-Z0-9_-]+)/,
+          /[?&]id=([a-zA-Z0-9_-]+)/
+        ];
+        for (const pattern of patterns) {
+          const match = input.match(pattern);
+          if (match) return match[1];
+        }
+        if (/^[a-zA-Z0-9_-]{10,}$/.test(input)) return input;
+        return null;
+      }
+
+      function escapeDriveText(value) {
+        return String(value ?? '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[char]);
+      }
+
+      function showDriveBrowserMessage(message, isError = false) {
+        const panel = document.getElementById('driveFolderPanel');
+        panel.innerHTML = `
+          <div class="py-12 text-center">
+            <i class="fa-solid ${isError ? 'fa-triangle-exclamation text-rose-400' : 'fa-folder-open text-slate-500'} text-3xl mb-3"></i>
+            <p class="text-sm ${isError ? 'text-rose-300' : 'text-slate-400'}">${escapeDriveText(message)}</p>
+          </div>`;
+        document.getElementById('driveItemCount').textContent = '';
+      }
+
+      async function listDriveFolder(folderId) {
+        const allFiles = [];
+        let pageToken = '';
+        do {
+          const params = new URLSearchParams({
+            q: `'${folderId}' in parents and trashed = false`,
+            fields: 'nextPageToken,files(id,name,mimeType,modifiedTime,size)',
+            pageSize: '100',
+            orderBy: 'folder,name',
+            supportsAllDrives: 'true',
+            includeItemsFromAllDrives: 'true',
+            key: GOOGLE_DRIVE_API_KEY
+          });
+          if (pageToken) params.set('pageToken', pageToken);
+          const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`);
+          const data = await response.json();
+          if (!response.ok || data.error) {
+            const detail = data?.error?.message || `HTTP ${response.status}`;
+            throw new Error(detail);
+          }
+          allFiles.push(...(data.files || []));
+          pageToken = data.nextPageToken || '';
+        } while (pageToken);
+        return allFiles.filter(file =>
+          file.mimeType === 'application/vnd.google-apps.folder' ||
+          file.mimeType === 'application/pdf'
+        ).sort((a, b) => {
+          const aFolder = a.mimeType === 'application/vnd.google-apps.folder';
+          const bFolder = b.mimeType === 'application/vnd.google-apps.folder';
+          if (aFolder !== bFolder) return aFolder ? -1 : 1;
+          return (a.name || '').localeCompare(b.name || '', 'fr');
+        });
+      }
+
+      function updateDriveBreadcrumb() {
+        const breadcrumb = document.getElementById('driveBrowserBreadcrumb');
+        breadcrumb.textContent = [driveRootTitle, ...driveFolderStack.slice(1).map(item => item.name)].join(' / ');
+        document.getElementById('driveBackButton').disabled = driveFolderStack.length <= 1;
+      }
+
+      async function loadDriveFolder() {
+        const current = driveFolderStack[driveFolderStack.length - 1];
+        if (!current) return;
+        document.getElementById('drivePdfPanel').classList.add('hidden');
+        document.getElementById('driveFolderPanel').classList.remove('hidden');
+        document.getElementById('driveFolderPanel').innerHTML = '<div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement...</div>';
+        document.getElementById('driveItemCount').textContent = '';
+        updateDriveBreadcrumb();
+        try {
+          driveCurrentFiles = await listDriveFolder(current.id);
+          const panel = document.getElementById('driveFolderPanel');
+          if (!driveCurrentFiles.length) {
+            showDriveBrowserMessage('Ce dossier ne contient aucun PDF ou sous-dossier accessible.');
+            return;
+          }
+          document.getElementById('driveItemCount').textContent = `${driveCurrentFiles.length} élément(s)`;
+          panel.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${driveCurrentFiles.map(file => {
+            const isFolder = file.mimeType === 'application/vnd.google-apps.folder';
+            const icon = isFolder ? 'fa-folder text-amber-400' : 'fa-file-pdf text-rose-400';
+            const label = isFolder ? 'Dossier' : 'Document PDF';
+            return `<button type="button" data-drive-id="${escapeDriveText(file.id)}" data-drive-name="${escapeDriveText(file.name)}" data-drive-kind="${isFolder ? 'folder' : 'pdf'}" class="drive-browser-item flex min-w-0 items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-left hover:border-cyan-500/50 hover:bg-slate-800/80 transition-colors">
+              <i class="fa-solid ${icon} text-2xl shrink-0"></i>
+              <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-slate-200">${escapeDriveText(file.name)}</span><span class="mt-1 block text-[11px] text-slate-500">${label}</span></span>
+              <i class="fa-solid ${isFolder ? 'fa-chevron-right' : 'fa-eye'} text-xs text-slate-500"></i>
+            </button>`;
+          }).join('')}</div>`;
+          panel.querySelectorAll('.drive-browser-item').forEach(button => {
+            button.addEventListener('click', () => {
+              const id = button.dataset.driveId;
+              const name = button.dataset.driveName;
+              if (button.dataset.driveKind === 'folder') openDriveFolder(id, name);
+              else openDrivePdf(id, name);
+            });
+          });
+        } catch (error) {
+          console.error('Erreur Google Drive SciVault :', error);
+          showDriveBrowserMessage(`Impossible de charger ce dossier : ${error.message}. Vérifiez que le dossier et ses fichiers sont partagés avec les personnes autorisées.`, true);
+        }
+      }
+
+      function openDriveBrowser(driveUrl) {
+        const folderId = getDriveId(driveUrl);
+        const modal = document.getElementById('driveBrowserModal');
+        if (!folderId) {
+          alert('Lien Google Drive invalide. Utilisez un lien de dossier Google Drive.');
+          return;
+        }
+        driveRootTitle = 'Google Drive';
+        driveFolderStack = [{ id: folderId, name: driveRootTitle }];
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        loadDriveFolder();
+      }
+
+      function openDriveFolder(folderId, folderName) {
+        driveFolderStack.push({ id: folderId, name: folderName });
+        loadDriveFolder();
+      }
+
+      function goBackDriveFolder() {
+        if (driveFolderStack.length > 1) {
+          driveFolderStack.pop();
+          loadDriveFolder();
+        }
+      }
+
+      function openDrivePdf(fileId, fileName) {
+        const previewUrl = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/preview`;
+        document.getElementById('driveFolderPanel').classList.add('hidden');
+        document.getElementById('drivePdfPanel').classList.remove('hidden');
+        document.getElementById('drivePdfTitle').textContent = fileName;
+        document.getElementById('drivePdfFrame').src = previewUrl;
+        document.getElementById('drivePdfOpenOriginal').href = `https://drive.google.com/file/d/${encodeURIComponent(fileId)}/view`;
+      }
+
+      function closeDrivePdfPreview() {
+        document.getElementById('drivePdfFrame').src = 'about:blank';
+        document.getElementById('drivePdfPanel').classList.add('hidden');
+        document.getElementById('driveFolderPanel').classList.remove('hidden');
+      }
+
+      function closeDriveBrowser() {
+        closeDrivePdfPreview();
+        const modal = document.getElementById('driveBrowserModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        driveFolderStack = [];
+      }
 
 
       try {
@@ -2070,7 +2282,7 @@ ${isAdminLoggedIn ? `
           </div>
           <div class="pt-4 border-t border-slate-800 flex items-center gap-2">
             ${art.pdfUrl ? `<a href="${art.pdfUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500 hover:text-white transition-all"><i class="fa-solid fa-file-pdf"></i>PDF</a>` : ''}
-            ${art.driveUrl ? `<a href="${art.driveUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500 hover:text-slate-950 transition-all"><i class="fa-brands fa-google-drive"></i>Drive</a>` : ''}
+            ${art.driveUrl ? `<button type="button" data-drive-url="${escapeDriveText(art.driveUrl)}" onclick="openDriveBrowser(this.dataset.driveUrl)" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 hover:bg-amber-500 hover:text-slate-950 transition-all"><i class="fa-brands fa-google-drive"></i>Drive</button>` : ''}
             ${art.externalUrl ? `<a href="${art.externalUrl}" target="_blank" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 hover:bg-cyan-500 hover:text-slate-950 transition-all"><i class="fa-solid fa-arrow-up-right-from-square"></i>Source</a>` : ''}
           </div>
         </div>
