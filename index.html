@@ -1245,776 +1245,787 @@
 
 
 
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
-      <!-- Hero Section -->
-      <section
-        class="scroll-reveal relative overflow-hidden rounded-3xl p-8 sm:p-12 border border-slate-800 bg-gradient-to-b from-slate-900/90 via-slate-950/80 to-slate-900/90 shadow-2xl">
-        <div id="heroParticles" aria-hidden="true"></div>
-        <div class="relative z-10 max-w-3xl space-y-6">
-          <div
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold tracking-wide uppercase">
-            <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
-            Bibliothèque Scientifique Cloud
-          </div>
-          <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
-            Espace d'Archives & <span class="gradient-text">Ressources Scientifiques</span>
-          </h1>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Plateforme organisée pour vos articles de recherche, fichiers PDF, dossiers Google Drive et liens web
-            scientifiques.
-          </p>
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <!-- Hero Section -->
+    <section
+      class="scroll-reveal relative overflow-hidden rounded-3xl p-8 sm:p-12 border border-slate-800 bg-gradient-to-b from-slate-900/90 via-slate-950/80 to-slate-900/90 shadow-2xl">
+      <div id="heroParticles" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-3xl space-y-6">
+        <div
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold tracking-wide uppercase">
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+          Bibliothèque Scientifique Cloud
         </div>
-      </section>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-white leading-tight">
+          Espace d'Archives & <span class="gradient-text">Ressources Scientifiques</span>
+        </h1>
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          Plateforme organisée pour vos articles de recherche, fichiers PDF, dossiers Google Drive et liens web
+          scientifiques.
+        </p>
+      </div>
+    </section>
 
-      <!-- Filters Section -->
-      <section class="space-y-6">
-        <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
-          <div class="relative w-full md:w-1/2">
-            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </div>
-            <input type="text" id="searchInput" oninput="filterArticles()"
-              placeholder="Rechercher par titre, résumé, mots-clés ou auteur..."
-              class="w-full pl-11 pr-4 py-3 bg-slate-900/80 border border-slate-800 rounded-2xl focus:outline-none focus:border-cyan-500 text-slate-200 text-sm shadow-lg">
+    <!-- Filters Section -->
+    <section class="space-y-6">
+      <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <div class="relative w-full md:w-1/2">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-500">
+            <i class="fa-solid fa-magnifying-glass"></i>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-            <button onclick="setMediaTypeFilter('all')" id="filter-all"
-              class="media-filter-btn active px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-lg border border-purple-500/50">Tout</button>
-            <button onclick="setMediaTypeFilter('pdf')" id="filter-pdf"
-              class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
-                class="fa-solid fa-file-pdf text-rose-400 mr-1.5"></i>PDF Direct</button>
-            <button onclick="setMediaTypeFilter('drive')" id="filter-drive"
-              class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
-                class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Google Drive</button>
-            <button onclick="setMediaTypeFilter('link')" id="filter-link"
-              class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
-                class="fa-solid fa-link text-cyan-400 mr-1.5"></i>Lien Web</button>
-          </div>
+          <input type="text" id="searchInput" oninput="filterArticles()"
+            placeholder="Rechercher par titre, résumé, mots-clés ou auteur..."
+            class="w-full pl-11 pr-4 py-3 bg-slate-900/80 border border-slate-800 rounded-2xl focus:outline-none focus:border-cyan-500 text-slate-200 text-sm shadow-lg">
         </div>
 
-        <div class="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
-
-          <div class="flex flex-wrap gap-3 items-center">
-
-            <select id="levelFilter" onchange="filterArticles()"
-              class="bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-4 py-2.5">
-              <option value="all"> niveaux</option>
-            </select>
-
-            <select id="institutionFilter" onchange="filterArticles()"
-              class="bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-4 py-2.5">
-              <option value="all">établissements</option>
-            </select>
-
-          </div>
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-2 shrink-0"><i
-              class="fa-solid fa-tags mr-1"></i>Thèmes:</span>
-          <div id="subjectTagsContainer" class="flex items-center gap-2 shrink-0"></div>
-        </div>
-      </section>
-
-      <!-- Articles Feed -->
-      <section>
-        <div class="flex items-center justify-between mb-6">
-          <div class="flex items-center gap-3">
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-layer-group text-purple-400"></i>
-              <span>Mes Articles & Documents</span>
-            </h2>
-            <span id="articleCountBadge"
-              class="bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs px-2.5 py-1 rounded-full font-mono font-semibold">0</span>
-          </div>
-          <div class="text-xs text-slate-400 font-mono">
-            Statut: <span class="text-emerald-400 font-semibold">Synchronisé Cloud</span>
-          </div>
-        </div>
-
-        <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-        <div id="emptyState" class="text-center py-16 space-y-4 glass-card rounded-3xl border border-slate-800 hidden">
-          <div
-            class="w-20 h-20 rounded-3xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto text-3xl border border-purple-500/20">
-            <i class="fa-solid fa-folder-plus"></i>
-          </div>
-          <h3 class="text-xl font-bold text-white">Aucun article dans la base de données</h3>
-          <p class="text-slate-400 text-sm max-w-md mx-auto">
-            La bibliothèque est prête ! Ajoutez un article pour le partager avec tout le monde.
-          </p>
-          <button onclick="requestAdminAccess()"
-            class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold inline-flex items-center gap-2">
-            <i class="fa-solid fa-plus-circle"></i>
-            <span>Ajouter un Article</span>
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer SciVault -->
-    <footer class="mt-auto border-t border-slate-800 bg-slate-950/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-        <div class="flex flex-col md:flex-row items-center justify-between gap-8">
-
-          <!-- Contact Information -->
-          <div class="flex flex-col sm:flex-row items-center gap-6">
-
-            <!-- Email -->
-            <a href="mailto:scivaultma@gmail.com" class="flex items-center gap-3 group"
-              aria-label="Contacter SciVault par e-mail">
-              <div
-                class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
-                <i class="fa-solid fa-envelope text-cyan-400 text-lg"></i>
-              </div>
-
-              <div>
-                <p class="text-sm font-bold text-white">Email</p>
-                <p class="text-sm text-slate-400 group-hover:text-cyan-400 transition-colors">
-                  scivaultma@gmail.com
-                </p>
-              </div>
-            </a>
-
-            <!-- Facebook -->
-            <a href="https://web.facebook.com/profile.php?id=61594979295055" target="_blank" rel="noopener noreferrer"
-              class="flex items-center gap-3 group" aria-label="Visiter la page Facebook de SciVault Ma">
-              <div
-                class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
-                <i class="fa-brands fa-facebook-f text-blue-400 text-lg"></i>
-              </div>
-
-              <div>
-                <p class="text-sm font-bold text-white">Facebook</p>
-                <p class="text-sm text-slate-400 group-hover:text-blue-400 transition-colors">
-                  SciVault Ma
-                </p>
-              </div>
-            </a>
-
-          </div>
-
-          <!-- Copyright -->
-          <div class="text-center md:text-right">
-            <p class="text-sm text-slate-400">
-              © 2026
-              <span class="font-bold gradient-text">SciVault</span>
-              — Tous droits réservés.
-            </p>
-
-            <p class="text-xs text-slate-500 mt-2">
-              Plateforme Scientifique & Archives de Recherche
-            </p>
-          </div>
-
+        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+          <button onclick="setMediaTypeFilter('all')" id="filter-all"
+            class="media-filter-btn active px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-lg border border-purple-500/50">Tout</button>
+          <button onclick="setMediaTypeFilter('pdf')" id="filter-pdf"
+            class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
+              class="fa-solid fa-file-pdf text-rose-400 mr-1.5"></i>PDF Direct</button>
+          <button onclick="setMediaTypeFilter('drive')" id="filter-drive"
+            class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
+              class="fa-brands fa-google-drive text-amber-400 mr-1.5"></i>Google Drive</button>
+          <button onclick="setMediaTypeFilter('link')" id="filter-link"
+            class="media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800"><i
+              class="fa-solid fa-link text-cyan-400 mr-1.5"></i>Lien Web</button>
         </div>
       </div>
-    </footer>
 
+      <div class="flex items-center gap-2 overflow-x-auto pb-2 custom-scrollbar">
 
-    <!-- Admin Modal -->
-    <div id="adminAuthModal"
-      class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
-      <div class="glass-card max-w-md w-full rounded-3xl border border-slate-800 p-6 sm:p-8 space-y-6 relative">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-bold text-white">Espace Administrateur</h3>
-          <button type="button" onclick="closeModal('adminAuthModal')" class="text-slate-500 hover:text-white">
-            <i class="fa-solid fa-xmark text-lg"></i>
-          </button>
+        <div class="flex flex-wrap gap-3 items-center">
+
+          <select id="levelFilter" onchange="filterArticles()"
+            class="bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-4 py-2.5">
+            <option value="all"> niveaux</option>
+          </select>
+
+          <select id="institutionFilter" onchange="filterArticles()"
+            class="bg-slate-900 border border-slate-800 text-slate-300 text-sm rounded-xl px-4 py-2.5">
+            <option value="all">établissements</option>
+          </select>
+
+        </div>
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider mr-2 shrink-0"><i
+            class="fa-solid fa-tags mr-1"></i>Thèmes:</span>
+        <div id="subjectTagsContainer" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+    </section>
+
+    <!-- Articles Feed -->
+    <section>
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-layer-group text-purple-400"></i>
+            <span>Mes Articles & Documents</span>
+          </h2>
+          <span id="articleCountBadge"
+            class="bg-purple-500/10 border border-purple-500/20 text-purple-300 text-xs px-2.5 py-1 rounded-full font-mono font-semibold">0</span>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          Statut: <span class="text-emerald-400 font-semibold">Synchronisé Cloud</span>
+        </div>
+      </div>
+
+      <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <div id="emptyState" class="text-center py-16 space-y-4 glass-card rounded-3xl border border-slate-800 hidden">
+        <div
+          class="w-20 h-20 rounded-3xl bg-purple-500/10 text-purple-400 flex items-center justify-center mx-auto text-3xl border border-purple-500/20">
+          <i class="fa-solid fa-folder-plus"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white">Aucun article dans la base de données</h3>
+        <p class="text-slate-400 text-sm max-w-md mx-auto">
+          La bibliothèque est prête ! Ajoutez un article pour le partager avec tout le monde.
+        </p>
+        <button onclick="requestAdminAccess()"
+          class="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold inline-flex items-center gap-2">
+          <i class="fa-solid fa-plus-circle"></i>
+          <span>Ajouter un Article</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer SciVault -->
+  <footer class="mt-auto border-t border-slate-800 bg-slate-950/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+
+        <!-- Contact Information -->
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+
+          <!-- Email -->
+          <a href="mailto:scivaultma@gmail.com" class="flex items-center gap-3 group"
+            aria-label="Contacter SciVault par e-mail">
+            <div
+              class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
+              <i class="fa-solid fa-envelope text-cyan-400 text-lg"></i>
+            </div>
+
+            <div>
+              <p class="text-sm font-bold text-white">Email</p>
+              <p class="text-sm text-slate-400 group-hover:text-cyan-400 transition-colors">
+                scivaultma@gmail.com
+              </p>
+            </div>
+          </a>
+
+          <!-- Facebook -->
+          <a href="https://web.facebook.com/profile.php?id=61594979295055" target="_blank" rel="noopener noreferrer"
+            class="flex items-center gap-3 group" aria-label="Visiter la page Facebook de SciVault Ma">
+            <div
+              class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+              <i class="fa-brands fa-facebook-f text-blue-400 text-lg"></i>
+            </div>
+
+            <div>
+              <p class="text-sm font-bold text-white">Facebook</p>
+              <p class="text-sm text-slate-400 group-hover:text-blue-400 transition-colors">
+                SciVault Ma
+              </p>
+            </div>
+          </a>
+
         </div>
 
-        <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-2">
-              Adresse e-mail
-            </label>
-            <input type="email" id="adminEmailInput" required autocomplete="username" placeholder="Votre e-mail"
-              class="w-full px-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-2">
-              Mot de passe
-            </label>
-            <input type="password" id="adminPasswordInput" required autocomplete="current-password"
-              placeholder="Votre mot de passe"
-              class="w-full px-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
-          </div>
-
-          <p id="loginErrorMessage" class="hidden text-xs text-rose-400">
-            Connexion impossible. Vérifiez vos identifiants et vos autorisations.
+        <!-- Copyright -->
+        <div class="text-center md:text-right">
+          <p class="text-sm text-slate-400">
+            © 2026
+            <span class="font-bold gradient-text">SciVault</span>
+            — Tous droits réservés.
           </p>
 
-          <button type="submit"
-            class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-bold">
-            Connexion
-          </button>
-        </form>
+          <p class="text-xs text-slate-500 mt-2">
+            Plateforme Scientifique & Archives de Recherche
+          </p>
+        </div>
+
       </div>
     </div>
+  </footer>
 
 
-    <!-- Add Article Modal -->
-    <div id="addArticleModal"
-      class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 custom-scrollbar overflow-y-auto">
-      <div class="glass-card max-w-2xl w-full rounded-3xl border border-purple-500/30 p-6 sm:p-8 space-y-6 my-8">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-          <h3 class="text-xl font-bold text-white">Ajouter un Article</h3>
-          <button onclick="closeModal('addArticleModal')" class="text-slate-500 hover:text-white"><i
-              class="fa-solid fa-xmark text-lg"></i></button>
+  <!-- Admin Modal -->
+  <div id="adminAuthModal"
+    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="glass-card max-w-md w-full rounded-3xl border border-slate-800 p-6 sm:p-8 space-y-6 relative">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">Espace Administrateur</h3>
+        <button type="button" onclick="closeModal('adminAuthModal')" class="text-slate-500 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">
+            Adresse e-mail
+          </label>
+          <input type="email" id="adminEmailInput" required autocomplete="username" placeholder="Votre e-mail"
+            class="w-full px-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
         </div>
 
-        <form onsubmit="saveNewArticle(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-2">
+            Mot de passe
+          </label>
+          <input type="password" id="adminPasswordInput" required autocomplete="current-password"
+            placeholder="Votre mot de passe"
+            class="w-full px-4 py-3 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
+        </div>
+
+        <p id="loginErrorMessage" class="hidden text-xs text-rose-400">
+          Connexion impossible. Vérifiez vos identifiants et vos autorisations.
+        </p>
+
+        <button type="submit"
+          class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-sm font-bold">
+          Connexion
+        </button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- Add Article Modal -->
+  <div id="addArticleModal"
+    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 custom-scrollbar overflow-y-auto">
+    <div class="glass-card max-w-2xl w-full rounded-3xl border border-purple-500/30 p-6 sm:p-8 space-y-6 my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <h3 class="text-xl font-bold text-white">Ajouter un Article</h3>
+        <button onclick="closeModal('addArticleModal')" class="text-slate-500 hover:text-white"><i
+            class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <form onsubmit="saveNewArticle(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Titre *</label>
+          <input type="text" id="newTitle" required
+            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Titre *</label>
-            <input type="text" id="newTitle" required
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Domaine *</label>
+            <select id="newSubject" required onchange="toggleCustomDomainInput()"
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-white text-sm">
+              <option value="Intelligence Artificielle">Intelligence Artificielle</option>
+              <option value="Physique Quantique">Physique Quantique</option>
+              <option value="Biotechnologie">Biotechnologie</option>
+              <option value="Informatique & Réseaux">Informatique & Réseaux</option>
+              <option value="Mathématiques">Mathématiques</option>
+              <option value="Autre Domaine">Autre Domaine</option>
+            </select>
+            <input type="text" id="customDomainInput" placeholder="Saisissez le nom du domaine..."
+              class="hidden mt-2 w-full px-4 py-2 bg-slate-900 border border-cyan-500/50 rounded-xl text-cyan-300 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Auteur *</label>
+            <input type="text" id="newAuthor" required
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
+          </div>
+        </div>
+
+
+        <!-- Study Level & Institution -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Niveau d'étude
+            </label>
+            <input type="text" id="newLevel" placeholder="Ex: Bac+2, Licence, Master..."
               class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Domaine *</label>
-              <select id="newSubject" required onchange="toggleCustomDomainInput()"
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700/80 rounded-xl text-white text-sm">
-                <option value="Intelligence Artificielle">Intelligence Artificielle</option>
-                <option value="Physique Quantique">Physique Quantique</option>
-                <option value="Biotechnologie">Biotechnologie</option>
-                <option value="Informatique & Réseaux">Informatique & Réseaux</option>
-                <option value="Mathématiques">Mathématiques</option>
-                <option value="Autre Domaine">Autre Domaine</option>
-              </select>
-              <input type="text" id="customDomainInput" placeholder="Saisissez le nom du domaine..."
-                class="hidden mt-2 w-full px-4 py-2 bg-slate-900 border border-cyan-500/50 rounded-xl text-cyan-300 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Auteur *</label>
-              <input type="text" id="newAuthor" required
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
-            </div>
-          </div>
-
-
-          <!-- Study Level & Institution -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Niveau d'étude
-              </label>
-              <input type="text" id="newLevel" placeholder="Ex: Bac+2, Licence, Master..."
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Université / Établissement
-              </label>
-              <input type="text" id="newInstitution" placeholder="Ex: FST Marrakech..."
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
-            </div>
-
-          </div>
-
-
           <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Résumé *</label>
-            <textarea id="newAbstract" rows="3" required
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm"></textarea>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Université / Établissement
+            </label>
+            <input type="text" id="newInstitution" placeholder="Ex: FST Marrakech..."
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm">
           </div>
 
-          <div class="space-y-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <h4 class="text-xs font-bold text-cyan-300 uppercase">Liens (Au moins 1)</h4>
-            <input type="url" id="newPdfUrl" placeholder="Lien PDF direct..."
-              class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-            <input type="url" id="newDriveUrl" placeholder="Lien Google Drive..."
-              class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-            <input type="url" id="newExternalUrl" placeholder="Lien Source / Site web..."
-              class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-          </div>
-
-          <div class="flex justify-end gap-3 pt-2">
-            <button type="button" onclick="closeModal('addArticleModal')"
-              class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annuler</button>
-            <button type="submit"
-              class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold">Publier
-              dans la Cloud</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <!-- Edit Article Modal -->
-    <div id="editArticleModal"
-      class="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
-
-      <div class="glass-card max-w-2xl w-full rounded-3xl border border-cyan-500/30 p-6 sm:p-8 space-y-6 my-8">
-
-        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-          <div>
-            <h3 class="text-xl font-bold text-white">
-              <i class="fa-solid fa-pen-to-square text-cyan-400 mr-2"></i>
-              Modifier l'Article
-            </h3>
-            <p class="text-xs text-slate-400 mt-1">Admin Control Panel</p>
-          </div>
-
-          <button type="button" onclick="closeEditArticleModal()" class="text-slate-500 hover:text-white">
-            <i class="fa-solid fa-xmark text-xl"></i>
-          </button>
         </div>
 
-        <form id="editArticleForm" onsubmit="updateArticle(event)" class="space-y-4">
 
-          <input type="hidden" id="editArticleId">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Résumé *</label>
+          <textarea id="newAbstract" rows="3" required
+            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white text-sm"></textarea>
+        </div>
 
-          <!-- Title -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">
-              Titre *
-            </label>
-            <input type="text" id="editTitle" required
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-          </div>
+        <div class="space-y-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+          <h4 class="text-xs font-bold text-cyan-300 uppercase">Liens (Au moins 1)</h4>
+          <input type="url" id="newPdfUrl" placeholder="Lien PDF direct..."
+            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+          <input type="url" id="newDriveUrl" placeholder="Lien Google Drive..."
+            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+          <input type="url" id="newExternalUrl" placeholder="Lien Source / Site web..."
+            class="w-full px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+        </div>
 
-          <!-- Subject and Author -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Domaine *
-              </label>
-              <input type="text" id="editSubject" required
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Auteur *
-              </label>
-              <input type="text" id="editAuthor" required
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-            </div>
-
-          </div>
-
-
-
-          <!-- Study Level & Institution -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Niveau d'étude
-              </label>
-              <input type="text" id="editLevel" placeholder="Ex: Bac+2, Licence, Master..."
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">
-                Université / Établissement
-              </label>
-              <input type="text" id="editInstitution" placeholder="Ex: FST Marrakech..."
-                class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-            </div>
-
-          </div>
-
-
-          <!-- Abstract -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">
-              Résumé *
-            </label>
-            <textarea id="editAbstract" rows="4" required
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm"></textarea>
-          </div>
-
-          <!-- Links -->
-          <div class="space-y-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
-
-            <h4 class="text-xs font-bold text-cyan-300 uppercase">
-              Modifier les liens
-            </h4>
-
-            <div>
-              <label class="text-xs text-slate-400">PDF Link</label>
-              <input type="url" id="editPdfUrl" placeholder="https://..."
-                class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-            </div>
-
-            <div>
-              <label class="text-xs text-slate-400">Google Drive Link</label>
-              <input type="url" id="editDriveUrl" placeholder="https://..."
-                class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-            </div>
-
-            <div>
-              <label class="text-xs text-slate-400">External Link / Website</label>
-              <input type="url" id="editExternalUrl" placeholder="https://..."
-                class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
-            </div>
-
-          </div>
-
-          <!-- Date -->
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">
-              Date
-            </label>
-            <input type="text" id="editDate"
-              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
-          </div>
-
-          <div class="flex flex-wrap justify-end gap-3 pt-3">
-
-            <button type="button" onclick="closeEditArticleModal()"
-              class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">
-              Annuler
-            </button>
-
-            <button type="submit" id="saveArticleChangesBtn"
-              class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold">
-              <i class="fa-solid fa-floppy-disk mr-1"></i>
-              Save Changes
-            </button>
-
-          </div>
-
-        </form>
-      </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeModal('addArticleModal')"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">Annuler</button>
+          <button type="submit"
+            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold">Publier
+            dans la Cloud</button>
+        </div>
+      </form>
     </div>
+  </div>
+
+  <!-- Edit Article Modal -->
+  <div id="editArticleModal"
+    class="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 overflow-y-auto">
+
+    <div class="glass-card max-w-2xl w-full rounded-3xl border border-cyan-500/30 p-6 sm:p-8 space-y-6 my-8">
+
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div>
+          <h3 class="text-xl font-bold text-white">
+            <i class="fa-solid fa-pen-to-square text-cyan-400 mr-2"></i>
+            Modifier l'Article
+          </h3>
+          <p class="text-xs text-slate-400 mt-1">Admin Control Panel</p>
+        </div>
+
+        <button type="button" onclick="closeEditArticleModal()" class="text-slate-500 hover:text-white">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <form id="editArticleForm" onsubmit="updateArticle(event)" class="space-y-4">
+
+        <input type="hidden" id="editArticleId">
+
+        <!-- Title -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">
+            Titre *
+          </label>
+          <input type="text" id="editTitle" required
+            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+        </div>
+
+        <!-- Subject and Author -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Domaine *
+            </label>
+            <input type="text" id="editSubject" required
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Auteur *
+            </label>
+            <input type="text" id="editAuthor" required
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+          </div>
+
+        </div>
 
 
-    <!-- SciVault Full Page PDF Reader -->
-    <div id="sciVaultPdfReader" class="hidden fixed inset-0 z-[100] bg-slate-950 flex-col">
 
-      <!-- Reader Toolbar -->
-      <header class="flex flex-wrap items-center justify-between gap-3
+        <!-- Study Level & Institution -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Niveau d'étude
+            </label>
+            <input type="text" id="editLevel" placeholder="Ex: Bac+2, Licence, Master..."
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">
+              Université / Établissement
+            </label>
+            <input type="text" id="editInstitution" placeholder="Ex: FST Marrakech..."
+              class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+          </div>
+
+        </div>
+
+
+        <!-- Abstract -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">
+            Résumé *
+          </label>
+          <textarea id="editAbstract" rows="4" required
+            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm"></textarea>
+        </div>
+
+        <!-- Links -->
+        <div class="space-y-3 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+
+          <h4 class="text-xs font-bold text-cyan-300 uppercase">
+            Modifier les liens
+          </h4>
+
+          <div>
+            <label class="text-xs text-slate-400">PDF Link</label>
+            <input type="url" id="editPdfUrl" placeholder="https://..."
+              class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400">Google Drive Link</label>
+            <input type="url" id="editDriveUrl" placeholder="https://..."
+              class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400">External Link / Website</label>
+            <input type="url" id="editExternalUrl" placeholder="https://..."
+              class="w-full mt-1 px-3.5 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white">
+          </div>
+
+        </div>
+
+        <!-- Date -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">
+            Date
+          </label>
+          <input type="text" id="editDate"
+            class="w-full px-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-white text-sm">
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-3 pt-3">
+
+          <button type="button" onclick="closeEditArticleModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold">
+            Annuler
+          </button>
+
+          <button type="submit" id="saveArticleChangesBtn"
+            class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-500 text-white text-xs font-bold">
+            <i class="fa-solid fa-floppy-disk mr-1"></i>
+            Save Changes
+          </button>
+
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+
+  <!-- SciVault Full Page PDF Reader -->
+  <div id="sciVaultPdfReader" class="hidden fixed inset-0 z-[100] bg-slate-950 flex-col">
+
+    <!-- Reader Toolbar -->
+    <header class="flex flex-wrap items-center justify-between gap-3
                  border-b border-slate-800 bg-slate-900 p-3">
 
-        <div class="flex min-w-0 items-center gap-3">
-          <button type="button" onclick="closeSciVaultReader()" class="rounded-lg bg-slate-800 px-3 py-2 text-white">
-            <i class="fa-solid fa-arrow-left mr-1"></i>
-            Retour
-          </button>
+      <div class="flex min-w-0 items-center gap-3">
+        <button type="button" onclick="closeSciVaultReader()" class="rounded-lg bg-slate-800 px-3 py-2 text-white">
+          <i class="fa-solid fa-arrow-left mr-1"></i>
+          Retour
+        </button>
 
-          <h2 id="sciVaultReaderTitle" class="truncate text-sm font-semibold text-white">
-            PDF Reader
+        <h2 id="sciVaultReaderTitle" class="truncate text-sm font-semibold text-white">
+          PDF Reader
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-2">
+
+        <button type="button" onclick="changeReaderZoom(-0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+          aria-label="Zoom arrière">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+
+        <span id="sciVaultReaderZoom" class="min-w-[55px] text-center text-xs text-slate-300">
+          100%
+        </span>
+
+        <button type="button" onclick="changeReaderZoom(0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
+          aria-label="Zoom avant">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+
+        <span class="mx-1 h-6 border-l border-slate-700"></span>
+
+        <span id="sciVaultReaderPage" class="whitespace-nowrap text-xs text-slate-300">
+          Chargement...
+        </span>
+      </div>
+    </header>
+
+    <!-- PDF Content -->
+    <main id="sciVaultReaderContent" class="flex-1 overflow-auto bg-slate-800 p-4 text-center">
+
+      <p class="py-12 text-sm text-slate-300">
+        Chargement du document...
+      </p>
+
+    </main>
+
+  </div>
+
+
+  <!-- SciVault Google Drive Browser -->
+  <div id="driveBrowserModal"
+    class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4 sm:p-6"
+    aria-modal="true" aria-labelledby="driveBrowserTitle">
+    <div
+      class="glass-card w-full max-w-5xl max-h-[94vh] overflow-hidden rounded-3xl border border-amber-500/30 flex flex-col">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
+        <div class="min-w-0">
+          <h2 id="driveBrowserTitle" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-google-drive text-amber-400"></i> Bibliothèque Google Drive
           </h2>
+          <p id="driveBrowserBreadcrumb" class="mt-1 text-xs text-slate-400 truncate">Chargement...</p>
         </div>
+        <button type="button" onclick="closeDriveBrowser()"
+          class="shrink-0 rounded-xl border border-slate-700 px-3 py-2 text-slate-300 hover:text-white hover:border-slate-500"
+          aria-label="Fermer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
 
-        <div class="flex items-center gap-2">
+      <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
+        <button id="driveBackButton" type="button" onclick="goBackDriveFolder()" disabled
+          class="rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Retour
+        </button>
+        <span id="driveItemCount" class="text-xs text-slate-500"> </span>
+      </div>
 
-          <button type="button" onclick="changeReaderZoom(-0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
-            aria-label="Zoom arrière">
-            <i class="fa-solid fa-minus"></i>
-          </button>
+      <div id="driveFolderPanel" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 custom-scrollbar">
+        <div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>
+          Chargement des fichiers...</div>
+      </div>
 
-          <span id="sciVaultReaderZoom" class="min-w-[55px] text-center text-xs text-slate-300">
-            100%
-          </span>
-
-          <button type="button" onclick="changeReaderZoom(0.2)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
-            aria-label="Zoom avant">
-            <i class="fa-solid fa-plus"></i>
-          </button>
-
-          <span class="mx-1 h-6 border-l border-slate-700"></span>
-
-          <button type="button" onclick="changeReaderPage(-1)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
-            aria-label="Page précédente">
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-
-          <span id="sciVaultReaderPage" class="whitespace-nowrap text-xs text-slate-300">
-            0 / 0
-          </span>
-
-          <button type="button" onclick="changeReaderPage(1)" class="rounded-lg bg-slate-800 px-3 py-2 text-white"
-            aria-label="Page suivante">
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
-        </div>
-      </header>
-
-      <!-- PDF Content -->
-      <main id="sciVaultReaderContent" class="flex-1 overflow-auto bg-slate-800 p-4 text-center">
-
-        <p class="py-12 text-sm text-slate-300">
-          Chargement du document...
-        </p>
-
-      </main>
-
-    </div>
-
-
-    <!-- SciVault Google Drive Browser -->
-    <div id="driveBrowserModal"
-      class="fixed inset-0 z-[80] hidden items-start justify-center bg-slate-950/90 backdrop-blur-md p-0"      role="dialog" aria-modal="true" aria-labelledby="driveBrowserTitle">
-      <div
-        class="glass-card w-full max-w-5xl max-h-[94vh] overflow-hidden rounded-3xl border border-amber-500/30 flex flex-col">
-        <div class="flex items-center justify-between gap-3 border-b border-slate-800 p-4 sm:p-5">
-          <div class="min-w-0">
-            <h2 id="driveBrowserTitle" class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <i class="fa-brands fa-google-drive text-amber-400"></i> Bibliothèque Google Drive
-            </h2>
-            <p id="driveBrowserBreadcrumb" class="mt-1 text-xs text-slate-400 truncate">Chargement...</p>
-          </div>
-          <button type="button" onclick="closeDriveBrowser()"
-            class="shrink-0 rounded-xl border border-slate-700 px-3 py-2 text-slate-300 hover:text-white hover:border-slate-500"
-            aria-label="Fermer">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
+      <div id="drivePdfPanel" class="hidden min-h-0 flex-1 flex-col">
         <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
-          <button id="driveBackButton" type="button" onclick="goBackDriveFolder()" disabled
-            class="rounded-xl bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-slate-700">
-            <i class="fa-solid fa-arrow-left mr-1"></i> Retour
-          </button>
-          <span id="driveItemCount" class="text-xs text-slate-500"> </span>
-        </div>
-
-        <div id="driveFolderPanel" class="min-h-[260px] overflow-y-auto p-4 sm:p-5 custom-scrollbar">
-          <div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>
-            Chargement des fichiers...</div>
-        </div>
-
-        <div id="drivePdfPanel" class="hidden min-h-0 flex-1 flex-col">
-          <div class="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3">
-            <p id="drivePdfTitle" class="truncate text-sm font-semibold text-white"></p>
-            <div class="flex shrink-0 items-center gap-2">
-              <a id="drivePdfOpenOriginal" href="#" target="_blank" rel="noopener noreferrer"
-                class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white">Ouvrir à part</a>
-              <button type="button" onclick="closeDrivePdfPreview()"
-                class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white"><i
-                  class="fa-solid fa-arrow-left mr-1"></i> Fichiers</button>
-            </div>
+          <p id="drivePdfTitle" class="truncate text-sm font-semibold text-white"></p>
+          <div class="flex shrink-0 items-center gap-2">
+            <a id="drivePdfOpenOriginal" href="#" target="_blank" rel="noopener noreferrer"
+              class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white">Ouvrir à part</a>
+            <button type="button" onclick="closeDrivePdfPreview()"
+              class="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300 hover:text-white"><i
+                class="fa-solid fa-arrow-left mr-1"></i> Fichiers</button>
           </div>
-          <iframe id="drivePdfFrame" title="Aperçu du document PDF" class="w-full flex-1 bg-slate-900"
-            style="min-height:55vh" allow="autoplay" loading="lazy"></iframe>
         </div>
+        <iframe id="drivePdfFrame" title="Aperçu du document PDF" class="w-full flex-1 bg-slate-900"
+          style="min-height:55vh" allow="autoplay" loading="lazy"></iframe>
       </div>
     </div>
+  </div>
 
-    <!-- JavaScript Firestore Logic -->
-    <script>
+  <!-- JavaScript Firestore Logic -->
+  <script>
 
-      let articles = [];
-      let isLoadingArticles = true;
-      let activeSubject = 'all';
-      let activeMediaType = 'all';
-      let searchQuery = '';
-      let activeLevel = 'all';
-      let activeInstitution = 'all';
-      let showBookmarksOnly = false;
-      let bookmarkedIds = new Set();
+    let articles = [];
+    let isLoadingArticles = true;
+    let activeSubject = 'all';
+    let activeMediaType = 'all';
+    let searchQuery = '';
+    let activeLevel = 'all';
+    let activeInstitution = 'all';
+    let showBookmarksOnly = false;
+    let bookmarkedIds = new Set();
 
 
-      // ==========================================
-      // SCIVAULT — GOOGLE DRIVE FOLDER BROWSER
-      // ==========================================
-      let driveFolderStack = [];
-      let driveRootTitle = 'Google Drive';
-      let driveCurrentFiles = [];
+    // ==========================================
+    // SCIVAULT — GOOGLE DRIVE FOLDER BROWSER
+    // ==========================================
+    let driveFolderStack = [];
+    let driveRootTitle = 'Google Drive';
+    let driveCurrentFiles = [];
 
-      // ==========================================
-      // SCIVAULT — PDF READER STATE
-      // ==========================================
-      let sciVaultPdfDocument = null;
-      let sciVaultPdfPage = 1;
-      let sciVaultPdfScale = 1;
-      let sciVaultPdfRenderTask = null;
+    // ==========================================
+    // SCIVAULT — PDF READER STATE
+    // ==========================================
+    let sciVaultPdfDocument = null;
+    let sciVaultPdfPage = 1;
+    let sciVaultPdfScale = 1;
+    let sciVaultPdfRenderTask = null;
 
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-      function getDriveId(value) {
-        if (!value) return null;
-        const input = String(value).trim();
-        const patterns = [
-          /\/folders\/([a-zA-Z0-9_-]+)/,
-          /\/file\/d\/([a-zA-Z0-9_-]+)/,
-          /[?&]id=([a-zA-Z0-9_-]+)/
-        ];
-        for (const pattern of patterns) {
-          const match = input.match(pattern);
-          if (match) return match[1];
-        }
-        if (/^[a-zA-Z0-9_-]{10,}$/.test(input)) return input;
-        return null;
+    function getDriveId(value) {
+      if (!value) return null;
+      const input = String(value).trim();
+      const patterns = [
+        /\/folders\/([a-zA-Z0-9_-]+)/,
+        /\/file\/d\/([a-zA-Z0-9_-]+)/,
+        /[?&]id=([a-zA-Z0-9_-]+)/
+      ];
+      for (const pattern of patterns) {
+        const match = input.match(pattern);
+        if (match) return match[1];
       }
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(input)) return input;
+      return null;
+    }
 
-      function escapeDriveText(value) {
-        return String(value ?? '').replace(/[&<>"']/g, char => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        })[char]);
-      }
+    function escapeDriveText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
 
-      function showDriveBrowserMessage(message, isError = false) {
-        const panel = document.getElementById('driveFolderPanel');
-        panel.innerHTML = `
+    function showDriveBrowserMessage(message, isError = false) {
+      const panel = document.getElementById('driveFolderPanel');
+      panel.innerHTML = `
           <div class="py-12 text-center">
             <i class="fa-solid ${isError ? 'fa-triangle-exclamation text-rose-400' : 'fa-folder-open text-slate-500'} text-3xl mb-3"></i>
             <p class="text-sm ${isError ? 'text-rose-300' : 'text-slate-400'}">${escapeDriveText(message)}</p>
           </div>`;
-        document.getElementById('driveItemCount').textContent = '';
+      document.getElementById('driveItemCount').textContent = '';
+    }
+
+    async function listDriveFolder(folderId) {
+      const params = new URLSearchParams({ folderId });
+
+      const response = await fetch(
+        `${SCIVAULT_WORKER_URL}/drive?${params.toString()}`
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || data.error) {
+        throw new Error(data.error || `HTTP ${response.status}`);
       }
 
-      async function listDriveFolder(folderId) {
-        const params = new URLSearchParams({ folderId });
+      return (data.files || [])
+        .filter(file =>
+          file.mimeType === 'application/vnd.google-apps.folder' ||
+          file.mimeType === 'application/pdf'
+        )
+        .sort((a, b) => {
+          const aFolder = a.mimeType === 'application/vnd.google-apps.folder';
+          const bFolder = b.mimeType === 'application/vnd.google-apps.folder';
 
-        const response = await fetch(
-          `${SCIVAULT_WORKER_URL}/drive?${params.toString()}`
-        );
+          if (aFolder !== bFolder) return aFolder ? -1 : 1;
 
-        const data = await response.json();
+          return (a.name || '').localeCompare(b.name || '', 'fr');
+        });
+    }
 
-        if (!response.ok || data.error) {
-          throw new Error(data.error || `HTTP ${response.status}`);
+    function updateDriveBreadcrumb() {
+      const breadcrumb = document.getElementById('driveBrowserBreadcrumb');
+      breadcrumb.textContent = [driveRootTitle, ...driveFolderStack.slice(1).map(item => item.name)].join(' / ');
+      document.getElementById('driveBackButton').disabled = driveFolderStack.length <= 1;
+    }
+
+    async function loadDriveFolder() {
+      const current = driveFolderStack[driveFolderStack.length - 1];
+      if (!current) return;
+      document.getElementById('drivePdfPanel').classList.add('hidden');
+      document.getElementById('driveFolderPanel').classList.remove('hidden');
+      document.getElementById('driveFolderPanel').innerHTML = '<div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement...</div>';
+      document.getElementById('driveItemCount').textContent = '';
+      updateDriveBreadcrumb();
+      try {
+        driveCurrentFiles = await listDriveFolder(current.id);
+        const panel = document.getElementById('driveFolderPanel');
+        if (!driveCurrentFiles.length) {
+          showDriveBrowserMessage('Ce dossier ne contient aucun PDF ou sous-dossier accessible.');
+          return;
         }
-
-        return (data.files || [])
-          .filter(file =>
-            file.mimeType === 'application/vnd.google-apps.folder' ||
-            file.mimeType === 'application/pdf'
-          )
-          .sort((a, b) => {
-            const aFolder = a.mimeType === 'application/vnd.google-apps.folder';
-            const bFolder = b.mimeType === 'application/vnd.google-apps.folder';
-
-            if (aFolder !== bFolder) return aFolder ? -1 : 1;
-
-            return (a.name || '').localeCompare(b.name || '', 'fr');
-          });
-      }
-
-      function updateDriveBreadcrumb() {
-        const breadcrumb = document.getElementById('driveBrowserBreadcrumb');
-        breadcrumb.textContent = [driveRootTitle, ...driveFolderStack.slice(1).map(item => item.name)].join(' / ');
-        document.getElementById('driveBackButton').disabled = driveFolderStack.length <= 1;
-      }
-
-      async function loadDriveFolder() {
-        const current = driveFolderStack[driveFolderStack.length - 1];
-        if (!current) return;
-        document.getElementById('drivePdfPanel').classList.add('hidden');
-        document.getElementById('driveFolderPanel').classList.remove('hidden');
-        document.getElementById('driveFolderPanel').innerHTML = '<div class="py-12 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i> Chargement...</div>';
-        document.getElementById('driveItemCount').textContent = '';
-        updateDriveBreadcrumb();
-        try {
-          driveCurrentFiles = await listDriveFolder(current.id);
-          const panel = document.getElementById('driveFolderPanel');
-          if (!driveCurrentFiles.length) {
-            showDriveBrowserMessage('Ce dossier ne contient aucun PDF ou sous-dossier accessible.');
-            return;
-          }
-          document.getElementById('driveItemCount').textContent = `${driveCurrentFiles.length} élément(s)`;
-          panel.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${driveCurrentFiles.map(file => {
-            const isFolder = file.mimeType === 'application/vnd.google-apps.folder';
-            const icon = isFolder ? 'fa-folder text-amber-400' : 'fa-file-pdf text-rose-400';
-            const label = isFolder ? 'Dossier' : 'Document PDF';
-            return `<button type="button" data-drive-id="${escapeDriveText(file.id)}" data-drive-name="${escapeDriveText(file.name)}" data-drive-kind="${isFolder ? 'folder' : 'pdf'}" class="drive-browser-item flex min-w-0 items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-left hover:border-cyan-500/50 hover:bg-slate-800/80 transition-colors">
+        document.getElementById('driveItemCount').textContent = `${driveCurrentFiles.length} élément(s)`;
+        panel.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${driveCurrentFiles.map(file => {
+          const isFolder = file.mimeType === 'application/vnd.google-apps.folder';
+          const icon = isFolder ? 'fa-folder text-amber-400' : 'fa-file-pdf text-rose-400';
+          const label = isFolder ? 'Dossier' : 'Document PDF';
+          return `<button type="button" data-drive-id="${escapeDriveText(file.id)}" data-drive-name="${escapeDriveText(file.name)}" data-drive-kind="${isFolder ? 'folder' : 'pdf'}" class="drive-browser-item flex min-w-0 items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-left hover:border-cyan-500/50 hover:bg-slate-800/80 transition-colors">
               <i class="fa-solid ${icon} text-2xl shrink-0"></i>
               <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-slate-200">${escapeDriveText(file.name)}</span><span class="mt-1 block text-[11px] text-slate-500">${label}</span></span>
               <i class="fa-solid ${isFolder ? 'fa-chevron-right' : 'fa-eye'} text-xs text-slate-500"></i>
             </button>`;
-          }).join('')}</div>`;
-          panel.querySelectorAll('.drive-browser-item').forEach(button => {
-            button.addEventListener('click', () => {
-              const id = button.dataset.driveId;
-              const name = button.dataset.driveName;
-              if (button.dataset.driveKind === 'folder') openDriveFolder(id, name);
-              else openDrivePdf(id, name);
-            });
+        }).join('')}</div>`;
+        panel.querySelectorAll('.drive-browser-item').forEach(button => {
+          button.addEventListener('click', () => {
+            const id = button.dataset.driveId;
+            const name = button.dataset.driveName;
+            if (button.dataset.driveKind === 'folder') openDriveFolder(id, name);
+            else openDrivePdf(id, name);
           });
-        } catch (error) {
-          console.error('Erreur Google Drive SciVault :', error);
-          showDriveBrowserMessage(`Impossible de charger ce dossier : ${error.message}. Vérifiez que le dossier et ses fichiers sont partagés avec les personnes autorisées.`, true);
-        }
+        });
+      } catch (error) {
+        console.error('Erreur Google Drive SciVault :', error);
+        showDriveBrowserMessage(`Impossible de charger ce dossier : ${error.message}. Vérifiez que le dossier et ses fichiers sont partagés avec les personnes autorisées.`, true);
       }
+    }
 
-      function openDriveBrowser(driveUrl) {
-        const folderId = getDriveId(driveUrl);
-        const modal = document.getElementById('driveBrowserModal');
-        if (!folderId) {
-          alert('Lien Google Drive invalide. Utilisez un lien de dossier Google Drive.');
-          return;
-        }
-        driveRootTitle = 'Google Drive';
-        driveFolderStack = [{ id: folderId, name: driveRootTitle }];
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+    function openDriveBrowser(driveUrl) {
+      const folderId = getDriveId(driveUrl);
+      const modal = document.getElementById('driveBrowserModal');
+      if (!folderId) {
+        alert('Lien Google Drive invalide. Utilisez un lien de dossier Google Drive.');
+        return;
+      }
+      driveRootTitle = 'Google Drive';
+      driveFolderStack = [{ id: folderId, name: driveRootTitle }];
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      loadDriveFolder();
+    }
+
+    function openDriveFolder(folderId, folderName) {
+      driveFolderStack.push({ id: folderId, name: folderName });
+      loadDriveFolder();
+    }
+
+    function goBackDriveFolder() {
+      if (driveFolderStack.length > 1) {
+        driveFolderStack.pop();
         loadDriveFolder();
       }
-
-      function openDriveFolder(folderId, folderName) {
-        driveFolderStack.push({ id: folderId, name: folderName });
-        loadDriveFolder();
-      }
-
-      function goBackDriveFolder() {
-        if (driveFolderStack.length > 1) {
-          driveFolderStack.pop();
-          loadDriveFolder();
-        }
-      }
+    }
 
 
-      async function openSciVaultReader(fileId, fileName) {
-        const reader = document.getElementById('sciVaultPdfReader');
-        const content = document.getElementById('sciVaultReaderContent');
+    async function openSciVaultReader(fileId, fileName) {
+      const reader = document.getElementById('sciVaultPdfReader');
+      const content = document.getElementById('sciVaultReaderContent');
 
-        reader.classList.remove('hidden');
-        reader.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+      reader.classList.remove('hidden');
+      reader.classList.add('flex');
+      document.body.style.overflow = 'hidden';
 
-        document.getElementById('sciVaultReaderTitle').textContent = fileName;
-        content.innerHTML = `
+      document.getElementById('sciVaultReaderTitle').textContent = fileName;
+      content.innerHTML = `
     <p class="py-12 text-sm text-slate-300">
       <i class="fa-solid fa-spinner fa-spin mr-2"></i>
       Chargement du document...
     </p>`;
 
-        try {
-          const pdfUrl =
-            `${SCIVAULT_WORKER_URL}/pdf?id=${encodeURIComponent(fileId)}`;
+      try {
+        const pdfUrl =
+          `${SCIVAULT_WORKER_URL}/pdf?id=${encodeURIComponent(fileId)}`;
 
-          sciVaultPdfDocument = await pdfjsLib.getDocument({
-            url: pdfUrl
-          }).promise;
+        sciVaultPdfDocument = await pdfjsLib.getDocument({
+          url: pdfUrl
+        }).promise;
 
-          sciVaultPdfPage = 1;
-          sciVaultPdfScale = 1;
+        sciVaultPdfPage = 1;
+        sciVaultPdfScale = 1;
 
-          await renderSciVaultPdfPage();
-        } catch (error) {
-          console.error('SciVault PDF Reader:', error);
-          content.innerHTML = `
+        await renderSciVaultPdfPage();
+      } catch (error) {
+        console.error('SciVault PDF Reader:', error);
+        content.innerHTML = `
       <p class="py-12 text-rose-300">
         Impossible de charger le PDF : ${escapeDriveText(error.message)}
       </p>`;
+      }
+    }
+
+
+    async function renderSciVaultPdfPage() {
+      if (!sciVaultPdfDocument) return;
+
+      const content = document.getElementById('sciVaultReaderContent');
+
+      // Annuler le rendu précédent si nécessaire
+      if (sciVaultPdfRenderTask) {
+        try {
+          sciVaultPdfRenderTask.cancel();
+          await sciVaultPdfRenderTask.promise;
+        } catch (error) {
+          // Annulation normale
         }
+        sciVaultPdfRenderTask = null;
       }
 
-      async function renderSciVaultPdfPage() {
-        if (!sciVaultPdfDocument) return;
+      // Préparer la zone de lecture
+      content.innerHTML = '';
 
-        if (sciVaultPdfRenderTask) {
-          try {
-            sciVaultPdfRenderTask.cancel();
-            await sciVaultPdfRenderTask.promise;
-          } catch (error) {
-            // Annulation normale lors du changement de page ou zoom
-          }
-          sciVaultPdfRenderTask = null;
-        }
+      document.getElementById('sciVaultReaderZoom').textContent =
+        `${Math.round(sciVaultPdfScale * 100)}%`;
 
-        const page = await sciVaultPdfDocument.getPage(sciVaultPdfPage);
-        const viewport = page.getViewport({ scale: sciVaultPdfScale });
+      document.getElementById('sciVaultReaderPage').textContent =
+        `${sciVaultPdfDocument.numPages} pages`;
+
+      // Afficher toutes les pages verticalement
+      for (let pageNumber = 1;
+        pageNumber <= sciVaultPdfDocument.numPages;
+        pageNumber++) {
+
+        const page = await sciVaultPdfDocument.getPage(pageNumber);
+
+        const viewport = page.getViewport({
+          scale: sciVaultPdfScale
+        });
 
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
@@ -2022,362 +2033,363 @@
         canvas.width = viewport.width;
         canvas.height = viewport.height;
 
-        canvas.className = 'mx-auto mb-5 max-w-full shadow-xl';
-        const content = document.getElementById('sciVaultReaderContent');
-        content.innerHTML = '';
+        canvas.style.display = 'block';
+        canvas.style.margin = '0 auto 20px';
+        canvas.style.maxWidth = '100%';
+        canvas.style.height = 'auto';
+        canvas.style.background = 'white';
+        canvas.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+
+        canvas.dataset.pageNumber = pageNumber;
+
         content.appendChild(canvas);
-
-        document.getElementById('sciVaultReaderZoom').textContent =
-          `${Math.round(sciVaultPdfScale * 100)}%`;
-
-        document.getElementById('sciVaultReaderPage').textContent =
-          `${sciVaultPdfPage} / ${sciVaultPdfDocument.numPages}`;
 
         sciVaultPdfRenderTask = page.render({
           canvasContext: context,
-          viewport
+          viewport: viewport
         });
-
-        await sciVaultPdfRenderTask.promise;
-      }
-
-      function changeReaderZoom(delta) {
-        if (!sciVaultPdfDocument) return;
-
-        sciVaultPdfScale = Math.min(
-          3,
-          Math.max(0.5, sciVaultPdfScale + delta)
-        );
-
-        renderSciVaultPdfPage().catch(console.error);
-      }
-
-      function changeReaderPage(delta) {
-        if (!sciVaultPdfDocument) return;
-
-        const nextPage = sciVaultPdfPage + delta;
-
-        if (nextPage < 1 || nextPage > sciVaultPdfDocument.numPages) return;
-
-        sciVaultPdfPage = nextPage;
-        renderSciVaultPdfPage().catch(console.error);
-      }
-
-      async function closeSciVaultReader() {
-        if (sciVaultPdfRenderTask) {
-          try {
-            sciVaultPdfRenderTask.cancel();
-          } catch (error) { }
-          sciVaultPdfRenderTask = null;
-        }
-
-        if (sciVaultPdfDocument) {
-          try {
-            await sciVaultPdfDocument.destroy();
-          } catch (error) { }
-          sciVaultPdfDocument = null;
-        }
-
-        document.getElementById('sciVaultPdfReader').classList.add('hidden');
-        document.getElementById('sciVaultPdfReader').classList.remove('flex');
-        document.getElementById('sciVaultReaderContent').innerHTML = '';
-        document.body.style.overflow = 'hidden';
-      }
-
-
-      function openDrivePdf(fileId, fileName) {
-        openSciVaultReader(fileId, fileName);
-      }
-
-
-      function closeDrivePdfPreview() {
-        document.getElementById('drivePdfFrame').src = 'about:blank';
-        document.getElementById('drivePdfPanel').classList.add('hidden');
-        document.getElementById('driveFolderPanel').classList.remove('hidden');
-      }
-
-      function closeDriveBrowser() {
-        closeDrivePdfPreview();
-        const modal = document.getElementById('driveBrowserModal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        document.body.style.overflow = '';
-        driveFolderStack = [];
-      }
-
-
-      try {
-        bookmarkedIds = new Set(
-          JSON.parse(localStorage.getItem('scivault-bookmarks') || '[]')
-        );
-      } catch (error) {
-        bookmarkedIds = new Set();
-      }
-
-      function toggleBookmark(id) {
-        if (bookmarkedIds.has(id)) {
-          bookmarkedIds.delete(id);
-        } else {
-          bookmarkedIds.add(id);
-        }
-
-        localStorage.setItem(
-          'scivault-bookmarks',
-          JSON.stringify([...bookmarkedIds])
-        );
-
-        updateBookmarkBadge();
-        renderArticles();
-      }
-
-      function toggleBookmarksOnly() {
-        showBookmarksOnly = !showBookmarksOnly;
-
-        const btn = document.getElementById('bookmarkedFilterBtn');
-        btn.classList.toggle('ring-2', showBookmarksOnly);
-        btn.classList.toggle('ring-amber-400', showBookmarksOnly);
-
-        renderArticles();
-      }
-
-      function updateBookmarkBadge() {
-        document.getElementById('bookmarkBadge').textContent =
-          bookmarkedIds.size;
-      }
-
-      updateBookmarkBadge();
-
-
-      let isAdminLoggedIn = false;
-
-      // 1. LISTEN TO FIRESTORE REALTIME UPDATES
-      db.collection("articles").onSnapshot((snapshot) => {
-        articles = snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-
-        // Sort by newest created
-        articles.sort((a, b) => {
-          const timeA = a.createdAt ? a.createdAt.seconds : 0;
-          const timeB = b.createdAt ? b.createdAt.seconds : 0;
-          return timeB - timeA;
-        });
-
-        isLoadingArticles = false;
-
-        renderSubjectTags();
-        renderDynamicFilters();
-        renderArticles();
-      }, (error) => {
-        console.error("Erreur Firestore :", error);
-      });
-
-      // 2. SAVE ARTICLE TO FIRESTORE
-      function saveNewArticle(event) {
-        event.preventDefault();
-
-        const domainSelectValue = document.getElementById('newSubject').value;
-        const customDomainValue = document.getElementById('customDomainInput').value.trim();
-        const finalDomain = (domainSelectValue === 'Autre Domaine' && customDomainValue !== '') ? customDomainValue : domainSelectValue;
-
-        const pdfUrl = document.getElementById('newPdfUrl').value.trim();
-        const driveUrl = document.getElementById('newDriveUrl').value.trim();
-        const externalUrl = document.getElementById('newExternalUrl').value.trim();
-
-        if (!pdfUrl && !driveUrl && !externalUrl) {
-          alert("Veuillez fournir au moins un lien.");
-          return;
-        }
-
-        const newArticle = {
-          title: document.getElementById('newTitle').value.trim(),
-          subject: finalDomain,
-          author: document.getElementById('newAuthor').value.trim(),
-          level: document.getElementById('newLevel').value.trim(),
-          institution: document.getElementById('newInstitution').value.trim(),
-          abstract: document.getElementById('newAbstract').value.trim(),
-          pdfUrl: pdfUrl,
-          driveUrl: driveUrl,
-          externalUrl: externalUrl,
-          date: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-
-        db.collection("articles").add(newArticle)
-          .then(() => {
-            closeModal('addArticleModal');
-            event.target.reset();
-          })
-          .catch((error) => {
-            console.error("Erreur d'ajout :", error);
-            alert("Erreur lors de la publication.");
-          });
-      }
-
-      // ==========================================
-      // SCIVAULT — ADMIN ARTICLE EDIT SYSTEM
-      // ==========================================
-
-      // Open Edit Modal and Load Article Data
-      async function openEditArticle(articleId) {
-
-        if (!isAdminLoggedIn || !auth.currentUser) {
-          alert("Accès réservé à l'administrateur.");
-          return;
-        }
-
-        const authorized = await checkAdminRole(auth.currentUser);
-
-        if (!authorized) {
-          alert("Accès refusé.");
-          return;
-        }
-
-        const article = articles.find(a => a.id === articleId);
-
-        if (!article) {
-          alert("Article introuvable.");
-          return;
-        }
-
-        // Fill the form with current data
-        document.getElementById('editArticleId').value = article.id;
-        document.getElementById('editTitle').value = article.title || '';
-        document.getElementById('editSubject').value = article.subject || '';
-        document.getElementById('editAuthor').value = article.author || '';
-        document.getElementById('editLevel').value = article.level || '';
-        document.getElementById('editInstitution').value = article.institution || '';
-        document.getElementById('editAbstract').value = article.abstract || '';
-
-        document.getElementById('editPdfUrl').value = article.pdfUrl || '';
-        document.getElementById('editDriveUrl').value = article.driveUrl || '';
-        document.getElementById('editExternalUrl').value = article.externalUrl || '';
-
-        document.getElementById('editDate').value = article.date || '';
-
-        const modal = document.getElementById('editArticleModal');
-
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-
-      // Save Article Changes
-      async function updateArticle(event) {
-
-        event.preventDefault();
-
-        if (!isAdminLoggedIn || !auth.currentUser) {
-          alert("Accès réservé à l'administrateur.");
-          return;
-        }
-
-        const authorized = await checkAdminRole(auth.currentUser);
-
-        if (!authorized) {
-          alert("Vous n'avez pas les autorisations nécessaires.");
-          return;
-        }
-
-        const articleId = document.getElementById('editArticleId').value;
-
-        const pdfUrl = document.getElementById('editPdfUrl').value.trim();
-        const driveUrl = document.getElementById('editDriveUrl').value.trim();
-        const externalUrl = document.getElementById('editExternalUrl').value.trim();
-
-        // At least one link is required
-        if (!pdfUrl && !driveUrl && !externalUrl) {
-          alert("Veuillez conserver au moins un lien.");
-          return;
-        }
-
-        const updatedArticle = {
-          title: document.getElementById('editTitle').value.trim(),
-          subject: document.getElementById('editSubject').value.trim(),
-          author: document.getElementById('editAuthor').value.trim(),
-          level: document.getElementById('editLevel').value.trim(),
-          institution: document.getElementById('editInstitution').value.trim(),
-          abstract: document.getElementById('editAbstract').value.trim(),
-
-          pdfUrl: pdfUrl,
-          driveUrl: driveUrl,
-          externalUrl: externalUrl,
-
-          date: document.getElementById('editDate').value.trim()
-        };
-
-        if (
-          !updatedArticle.title ||
-          !updatedArticle.subject ||
-          !updatedArticle.author ||
-          !updatedArticle.abstract
-        ) {
-          alert("Veuillez remplir tous les champs obligatoires.");
-          return;
-        }
-
-        const saveButton = document.getElementById('saveArticleChangesBtn');
-
-        saveButton.disabled = true;
-        saveButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
 
         try {
-
-          await db.collection("articles")
-            .doc(articleId)
-            .update(updatedArticle);
-
-          alert("Article modifié avec succès !");
-
-          closeEditArticleModal();
-
+          await sciVaultPdfRenderTask.promise;
         } catch (error) {
-
-          console.error("Erreur modification article :", error);
-
-          alert("Erreur lors de la modification : " + error.message);
-
-        } finally {
-
-          saveButton.disabled = false;
-
-          saveButton.innerHTML =
-            '<i class="fa-solid fa-floppy-disk mr-1"></i> Save Changes';
-
+          if (error.name !== 'RenderingCancelledException') {
+            throw error;
+          }
+          return;
         }
+
+        sciVaultPdfRenderTask = null;
+      }
+    }
+
+
+    function changeReaderZoom(delta) {
+      if (!sciVaultPdfDocument) return;
+
+      sciVaultPdfScale = Math.min(
+        3,
+        Math.max(0.5, sciVaultPdfScale + delta)
+      );
+
+      renderSciVaultPdfPage().catch(console.error);
+    }
+
+
+    async function closeSciVaultReader() {
+      if (sciVaultPdfRenderTask) {
+        try {
+          sciVaultPdfRenderTask.cancel();
+        } catch (error) { }
+        sciVaultPdfRenderTask = null;
       }
 
-
-      // Close Edit Modal
-      function closeEditArticleModal() {
-
-        const modal = document.getElementById('editArticleModal');
-
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-
+      if (sciVaultPdfDocument) {
+        try {
+          await sciVaultPdfDocument.destroy();
+        } catch (error) { }
+        sciVaultPdfDocument = null;
       }
 
-      // 3. DELETE ARTICLE FROM FIRESTORE
-      function deleteArticle(artId) {
-        if (confirm("Voulez-vous vraiment supprimer cet article ?")) {
-          db.collection("articles").doc(artId).delete()
-            .catch(err => console.error("Erreur suppression:", err));
-        }
+      document.getElementById('sciVaultPdfReader').classList.add('hidden');
+      document.getElementById('sciVaultPdfReader').classList.remove('flex');
+      document.getElementById('sciVaultReaderContent').innerHTML = '';
+      document.body.style.overflow = 'hidden';
+    }
+
+
+    function openDrivePdf(fileId, fileName) {
+      openSciVaultReader(fileId, fileName);
+    }
+
+
+    function closeDrivePdfPreview() {
+      document.getElementById('drivePdfFrame').src = 'about:blank';
+      document.getElementById('drivePdfPanel').classList.add('hidden');
+      document.getElementById('driveFolderPanel').classList.remove('hidden');
+    }
+
+    function closeDriveBrowser() {
+      closeDrivePdfPreview();
+      const modal = document.getElementById('driveBrowserModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      driveFolderStack = [];
+    }
+
+
+    try {
+      bookmarkedIds = new Set(
+        JSON.parse(localStorage.getItem('scivault-bookmarks') || '[]')
+      );
+    } catch (error) {
+      bookmarkedIds = new Set();
+    }
+
+    function toggleBookmark(id) {
+      if (bookmarkedIds.has(id)) {
+        bookmarkedIds.delete(id);
+      } else {
+        bookmarkedIds.add(id);
       }
 
-      // Render logic
-      function renderArticles() {
-        const grid = document.getElementById('articlesGrid');
-        const emptyState = document.getElementById('emptyState');
-        if (!grid) return;
+      localStorage.setItem(
+        'scivault-bookmarks',
+        JSON.stringify([...bookmarkedIds])
+      );
+
+      updateBookmarkBadge();
+      renderArticles();
+    }
+
+    function toggleBookmarksOnly() {
+      showBookmarksOnly = !showBookmarksOnly;
+
+      const btn = document.getElementById('bookmarkedFilterBtn');
+      btn.classList.toggle('ring-2', showBookmarksOnly);
+      btn.classList.toggle('ring-amber-400', showBookmarksOnly);
+
+      renderArticles();
+    }
+
+    function updateBookmarkBadge() {
+      document.getElementById('bookmarkBadge').textContent =
+        bookmarkedIds.size;
+    }
+
+    updateBookmarkBadge();
 
 
-        if (isLoadingArticles) {
-          emptyState.classList.add('hidden');
+    let isAdminLoggedIn = false;
 
-          grid.innerHTML = Array.from({ length: 6 }, () => `
+    // 1. LISTEN TO FIRESTORE REALTIME UPDATES
+    db.collection("articles").onSnapshot((snapshot) => {
+      articles = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      // Sort by newest created
+      articles.sort((a, b) => {
+        const timeA = a.createdAt ? a.createdAt.seconds : 0;
+        const timeB = b.createdAt ? b.createdAt.seconds : 0;
+        return timeB - timeA;
+      });
+
+      isLoadingArticles = false;
+
+      renderSubjectTags();
+      renderDynamicFilters();
+      renderArticles();
+    }, (error) => {
+      console.error("Erreur Firestore :", error);
+    });
+
+    // 2. SAVE ARTICLE TO FIRESTORE
+    function saveNewArticle(event) {
+      event.preventDefault();
+
+      const domainSelectValue = document.getElementById('newSubject').value;
+      const customDomainValue = document.getElementById('customDomainInput').value.trim();
+      const finalDomain = (domainSelectValue === 'Autre Domaine' && customDomainValue !== '') ? customDomainValue : domainSelectValue;
+
+      const pdfUrl = document.getElementById('newPdfUrl').value.trim();
+      const driveUrl = document.getElementById('newDriveUrl').value.trim();
+      const externalUrl = document.getElementById('newExternalUrl').value.trim();
+
+      if (!pdfUrl && !driveUrl && !externalUrl) {
+        alert("Veuillez fournir au moins un lien.");
+        return;
+      }
+
+      const newArticle = {
+        title: document.getElementById('newTitle').value.trim(),
+        subject: finalDomain,
+        author: document.getElementById('newAuthor').value.trim(),
+        level: document.getElementById('newLevel').value.trim(),
+        institution: document.getElementById('newInstitution').value.trim(),
+        abstract: document.getElementById('newAbstract').value.trim(),
+        pdfUrl: pdfUrl,
+        driveUrl: driveUrl,
+        externalUrl: externalUrl,
+        date: new Date().toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      db.collection("articles").add(newArticle)
+        .then(() => {
+          closeModal('addArticleModal');
+          event.target.reset();
+        })
+        .catch((error) => {
+          console.error("Erreur d'ajout :", error);
+          alert("Erreur lors de la publication.");
+        });
+    }
+
+    // ==========================================
+    // SCIVAULT — ADMIN ARTICLE EDIT SYSTEM
+    // ==========================================
+
+    // Open Edit Modal and Load Article Data
+    async function openEditArticle(articleId) {
+
+      if (!isAdminLoggedIn || !auth.currentUser) {
+        alert("Accès réservé à l'administrateur.");
+        return;
+      }
+
+      const authorized = await checkAdminRole(auth.currentUser);
+
+      if (!authorized) {
+        alert("Accès refusé.");
+        return;
+      }
+
+      const article = articles.find(a => a.id === articleId);
+
+      if (!article) {
+        alert("Article introuvable.");
+        return;
+      }
+
+      // Fill the form with current data
+      document.getElementById('editArticleId').value = article.id;
+      document.getElementById('editTitle').value = article.title || '';
+      document.getElementById('editSubject').value = article.subject || '';
+      document.getElementById('editAuthor').value = article.author || '';
+      document.getElementById('editLevel').value = article.level || '';
+      document.getElementById('editInstitution').value = article.institution || '';
+      document.getElementById('editAbstract').value = article.abstract || '';
+
+      document.getElementById('editPdfUrl').value = article.pdfUrl || '';
+      document.getElementById('editDriveUrl').value = article.driveUrl || '';
+      document.getElementById('editExternalUrl').value = article.externalUrl || '';
+
+      document.getElementById('editDate').value = article.date || '';
+
+      const modal = document.getElementById('editArticleModal');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+
+    // Save Article Changes
+    async function updateArticle(event) {
+
+      event.preventDefault();
+
+      if (!isAdminLoggedIn || !auth.currentUser) {
+        alert("Accès réservé à l'administrateur.");
+        return;
+      }
+
+      const authorized = await checkAdminRole(auth.currentUser);
+
+      if (!authorized) {
+        alert("Vous n'avez pas les autorisations nécessaires.");
+        return;
+      }
+
+      const articleId = document.getElementById('editArticleId').value;
+
+      const pdfUrl = document.getElementById('editPdfUrl').value.trim();
+      const driveUrl = document.getElementById('editDriveUrl').value.trim();
+      const externalUrl = document.getElementById('editExternalUrl').value.trim();
+
+      // At least one link is required
+      if (!pdfUrl && !driveUrl && !externalUrl) {
+        alert("Veuillez conserver au moins un lien.");
+        return;
+      }
+
+      const updatedArticle = {
+        title: document.getElementById('editTitle').value.trim(),
+        subject: document.getElementById('editSubject').value.trim(),
+        author: document.getElementById('editAuthor').value.trim(),
+        level: document.getElementById('editLevel').value.trim(),
+        institution: document.getElementById('editInstitution').value.trim(),
+        abstract: document.getElementById('editAbstract').value.trim(),
+
+        pdfUrl: pdfUrl,
+        driveUrl: driveUrl,
+        externalUrl: externalUrl,
+
+        date: document.getElementById('editDate').value.trim()
+      };
+
+      if (
+        !updatedArticle.title ||
+        !updatedArticle.subject ||
+        !updatedArticle.author ||
+        !updatedArticle.abstract
+      ) {
+        alert("Veuillez remplir tous les champs obligatoires.");
+        return;
+      }
+
+      const saveButton = document.getElementById('saveArticleChangesBtn');
+
+      saveButton.disabled = true;
+      saveButton.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+      try {
+
+        await db.collection("articles")
+          .doc(articleId)
+          .update(updatedArticle);
+
+        alert("Article modifié avec succès !");
+
+        closeEditArticleModal();
+
+      } catch (error) {
+
+        console.error("Erreur modification article :", error);
+
+        alert("Erreur lors de la modification : " + error.message);
+
+      } finally {
+
+        saveButton.disabled = false;
+
+        saveButton.innerHTML =
+          '<i class="fa-solid fa-floppy-disk mr-1"></i> Save Changes';
+
+      }
+    }
+
+
+    // Close Edit Modal
+    function closeEditArticleModal() {
+
+      const modal = document.getElementById('editArticleModal');
+
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+    }
+
+    // 3. DELETE ARTICLE FROM FIRESTORE
+    function deleteArticle(artId) {
+      if (confirm("Voulez-vous vraiment supprimer cet article ?")) {
+        db.collection("articles").doc(artId).delete()
+          .catch(err => console.error("Erreur suppression:", err));
+      }
+    }
+
+    // Render logic
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const emptyState = document.getElementById('emptyState');
+      if (!grid) return;
+
+
+      if (isLoadingArticles) {
+        emptyState.classList.add('hidden');
+
+        grid.innerHTML = Array.from({ length: 6 }, () => `
     <div class="glass-card rounded-2xl p-6 space-y-5" aria-hidden="true">
       <div class="flex items-center justify-between gap-3">
         <div class="skeleton-shimmer h-6 w-32 rounded-full"></div>
@@ -2403,42 +2415,42 @@
     </div>
   `).join('');
 
-          return;
-        }
+        return;
+      }
 
 
-        const filtered = articles.filter(art => {
-          const matchesSearch = searchQuery === '' ||
-            art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            art.abstract.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            art.author.toLowerCase().includes(searchQuery.toLowerCase());
+      const filtered = articles.filter(art => {
+        const matchesSearch = searchQuery === '' ||
+          art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          art.abstract.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          art.author.toLowerCase().includes(searchQuery.toLowerCase());
 
-          const matchesSubject = activeSubject === 'all' || art.subject === activeSubject;
+        const matchesSubject = activeSubject === 'all' || art.subject === activeSubject;
 
-          let matchesMedia = true;
-          if (activeMediaType === 'pdf') matchesMedia = !!art.pdfUrl;
-          if (activeMediaType === 'drive') matchesMedia = !!art.driveUrl;
-          if (activeMediaType === 'link') matchesMedia = !!art.externalUrl;
+        let matchesMedia = true;
+        if (activeMediaType === 'pdf') matchesMedia = !!art.pdfUrl;
+        if (activeMediaType === 'drive') matchesMedia = !!art.driveUrl;
+        if (activeMediaType === 'link') matchesMedia = !!art.externalUrl;
 
-          const matchesBookmark = !showBookmarksOnly || bookmarkedIds.has(art.id);
+        const matchesBookmark = !showBookmarksOnly || bookmarkedIds.has(art.id);
 
-          const matchesLevel = activeLevel === 'all' || art.level === activeLevel;
+        const matchesLevel = activeLevel === 'all' || art.level === activeLevel;
 
-          const matchesInstitution = activeInstitution === 'all' || art.institution === activeInstitution;
+        const matchesInstitution = activeInstitution === 'all' || art.institution === activeInstitution;
 
-          return matchesSearch && matchesSubject && matchesMedia && matchesBookmark && matchesLevel && matchesInstitution;
-        });
+        return matchesSearch && matchesSubject && matchesMedia && matchesBookmark && matchesLevel && matchesInstitution;
+      });
 
-        document.getElementById('articleCountBadge').innerText = filtered.length;
+      document.getElementById('articleCountBadge').innerText = filtered.length;
 
-        if (filtered.length === 0) {
-          grid.innerHTML = '';
-          emptyState.classList.remove('hidden');
-          return;
-        }
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
 
-        emptyState.classList.add('hidden');
-        grid.innerHTML = filtered.map(art => `
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(art => `
         <div class="scroll-reveal glass-card rounded-2xl p-6 flex flex-col justify-between space-y-5 relative">
           <div class="space-y-3">
            
@@ -2485,302 +2497,302 @@ ${isAdminLoggedIn ? `
         </div>
       `).join('');
 
-        observeRevealElements(
-          grid.querySelectorAll('.scroll-reveal')
-        );
+      observeRevealElements(
+        grid.querySelectorAll('.scroll-reveal')
+      );
 
-      }
+    }
 
-      function renderSubjectTags() {
-        const subjects = ['all', ...new Set(articles.map(a => a.subject))];
-        const container = document.getElementById('subjectTagsContainer');
-        if (!container) return;
-        container.innerHTML = subjects.map(subj => `
+    function renderSubjectTags() {
+      const subjects = ['all', ...new Set(articles.map(a => a.subject))];
+      const container = document.getElementById('subjectTagsContainer');
+      if (!container) return;
+      container.innerHTML = subjects.map(subj => `
         <button onclick="setSubjectFilter('${subj}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${activeSubject === subj ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50' : 'bg-slate-900/80 text-slate-400 border-slate-800'}">
           ${subj === 'all' ? 'Tous les sujets' : subj}
         </button>
       `).join('');
-      }
+    }
 
-      function renderDynamicFilters() {
-        const levelSelect = document.getElementById('levelFilter');
-        const institutionSelect = document.getElementById('institutionFilter');
+    function renderDynamicFilters() {
+      const levelSelect = document.getElementById('levelFilter');
+      const institutionSelect = document.getElementById('institutionFilter');
 
-        if (!levelSelect || !institutionSelect) return;
+      if (!levelSelect || !institutionSelect) return;
 
-        const previousLevel = activeLevel;
-        const previousInstitution = activeInstitution;
+      const previousLevel = activeLevel;
+      const previousInstitution = activeInstitution;
 
-        const levels = [...new Set(
-          articles.map(art => art.level).filter(Boolean)
-        )];
+      const levels = [...new Set(
+        articles.map(art => art.level).filter(Boolean)
+      )];
 
-        const institutions = [...new Set(
-          articles.map(art => art.institution).filter(Boolean)
-        )];
+      const institutions = [...new Set(
+        articles.map(art => art.institution).filter(Boolean)
+      )];
 
-        levelSelect.innerHTML = `
+      levelSelect.innerHTML = `
             <option value="all">Tous les niveaux</option>
             ${levels.map(level => `
               <option value="${level}">${level}</option>
             `).join('')}
           `;
 
-        institutionSelect.innerHTML = `
+      institutionSelect.innerHTML = `
             <option value="all">Tous les établissements</option>
             ${institutions.map(institution => `
               <option value="${institution}">${institution}</option>
             `).join('')}
           `;
 
-        levelSelect.value = levels.includes(previousLevel) ? previousLevel : 'all';
+      levelSelect.value = levels.includes(previousLevel) ? previousLevel : 'all';
 
-        institutionSelect.value = institutions.includes(previousInstitution) ? previousInstitution : 'all';
+      institutionSelect.value = institutions.includes(previousInstitution) ? previousInstitution : 'all';
+    }
+
+    function toggleCustomDomainInput() {
+      const domainSelect = document.getElementById('newSubject');
+      const customInput = document.getElementById('customDomainInput');
+      if (domainSelect.value === 'Autre Domaine') {
+        customInput.classList.remove('hidden');
+      } else {
+        customInput.classList.add('hidden');
+        customInput.value = '';
       }
+    }
 
-      function toggleCustomDomainInput() {
-        const domainSelect = document.getElementById('newSubject');
-        const customInput = document.getElementById('customDomainInput');
-        if (domainSelect.value === 'Autre Domaine') {
-          customInput.classList.remove('hidden');
-        } else {
-          customInput.classList.add('hidden');
-          customInput.value = '';
+
+    async function checkAdminRole(user) {
+      if (!user) return false;
+
+      try {
+        const adminDoc = await db.collection("admins").doc(user.uid).get();
+        return adminDoc.exists && adminDoc.data().role === "admin";
+      } catch (error) {
+        console.error("Erreur admin :", error);
+        return false;
+      }
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      isAdminLoggedIn = await checkAdminRole(user);
+      renderArticles();
+    });
+
+    async function verifyAdminLogin(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('adminEmailInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value;
+      const errorMessage = document.getElementById('loginErrorMessage');
+
+      errorMessage.classList.add('hidden');
+
+      try {
+        const credential = await auth.signInWithEmailAndPassword(email, password);
+        const authorized = await checkAdminRole(credential.user);
+
+        if (!authorized) {
+          await auth.signOut();
+          errorMessage.textContent = "Ce compte n'a pas les autorisations administrateur.";
+          errorMessage.classList.remove('hidden');
+          return;
         }
-      }
 
-
-      async function checkAdminRole(user) {
-        if (!user) return false;
-
-        try {
-          const adminDoc = await db.collection("admins").doc(user.uid).get();
-          return adminDoc.exists && adminDoc.data().role === "admin";
-        } catch (error) {
-          console.error("Erreur admin :", error);
-          return false;
-        }
-      }
-
-      auth.onAuthStateChanged(async (user) => {
-        isAdminLoggedIn = await checkAdminRole(user);
+        isAdminLoggedIn = true;
+        closeModal('adminAuthModal');
+        openModal('addArticleModal');
         renderArticles();
+
+      } catch (error) {
+        console.error(error);
+        errorMessage.textContent = "Connexion impossible. Vérifiez vos identifiants.";
+        errorMessage.classList.remove('hidden');
+      }
+    }
+
+
+    function requestAdminAccess() {
+      if (isAdminLoggedIn) openModal('addArticleModal');
+      else openModal('adminAuthModal');
+    }
+    function setSubjectFilter(s) { activeSubject = s; renderSubjectTags(); renderArticles(); }
+
+    function setMediaTypeFilter(m) {
+      activeMediaType = m;
+
+      document.querySelectorAll('.media-filter-btn').forEach(btn => {
+        const isActive = btn.id === `filter-${m}`;
+
+        btn.classList.toggle('active', isActive);
+
+        if (isActive) {
+          btn.className =
+            'media-filter-btn active px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-lg border border-purple-500/50';
+        } else {
+          btn.className =
+            'media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800';
+        }
       });
 
-      async function verifyAdminLogin(e) {
-        e.preventDefault();
-
-        const email = document.getElementById('adminEmailInput').value.trim();
-        const password = document.getElementById('adminPasswordInput').value;
-        const errorMessage = document.getElementById('loginErrorMessage');
-
-        errorMessage.classList.add('hidden');
-
-        try {
-          const credential = await auth.signInWithEmailAndPassword(email, password);
-          const authorized = await checkAdminRole(credential.user);
-
-          if (!authorized) {
-            await auth.signOut();
-            errorMessage.textContent = "Ce compte n'a pas les autorisations administrateur.";
-            errorMessage.classList.remove('hidden');
-            return;
-          }
-
-          isAdminLoggedIn = true;
-          closeModal('adminAuthModal');
-          openModal('addArticleModal');
-          renderArticles();
-
-        } catch (error) {
-          console.error(error);
-          errorMessage.textContent = "Connexion impossible. Vérifiez vos identifiants.";
-          errorMessage.classList.remove('hidden');
-        }
-      }
-
-
-      function requestAdminAccess() {
-        if (isAdminLoggedIn) openModal('addArticleModal');
-        else openModal('adminAuthModal');
-      }
-      function setSubjectFilter(s) { activeSubject = s; renderSubjectTags(); renderArticles(); }
-
-      function setMediaTypeFilter(m) {
-        activeMediaType = m;
-
-        document.querySelectorAll('.media-filter-btn').forEach(btn => {
-          const isActive = btn.id === `filter-${m}`;
-
-          btn.classList.toggle('active', isActive);
-
-          if (isActive) {
-            btn.className =
-              'media-filter-btn active px-4 py-2.5 rounded-xl text-xs font-bold bg-purple-600 text-white shadow-lg border border-purple-500/50';
-          } else {
-            btn.className =
-              'media-filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 border border-slate-800';
-          }
-        });
-
-        renderArticles();
-      }
-      function filterArticles() {
-        searchQuery = document.getElementById('searchInput').value;
-        activeLevel = document.getElementById('levelFilter').value;
-        activeInstitution = document.getElementById('institutionFilter').value;
-
-        renderArticles();
-      } function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-      // Interactive Canvas Particles Implementation
-      (function initInteractiveParticles() {
-        const container = document.getElementById('heroParticles');
-        if (!container) return;
-
-        const canvas = document.createElement('canvas');
-        container.appendChild(canvas);
-        const ctx = canvas.getContext('2d');
-
-        let width, height;
-        let particles = [];
-        const mouse = { x: -1000, y: -1000, radius: 120 };
-
-        const colors = ['#A855F7', '#06B6D4', '#84CC16'];
-
-        function resize() {
-          width = canvas.width = container.offsetWidth;
-          height = canvas.height = container.offsetHeight;
-        }
-
-        window.addEventListener('resize', resize);
-        resize();
-
-        container.addEventListener('mousemove', (e) => {
-          const rect = container.getBoundingClientRect();
-          mouse.x = e.clientX - rect.left;
-          mouse.y = e.clientY - rect.top;
-        });
-
-        container.addEventListener('mouseleave', () => {
-          mouse.x = -1000;
-          mouse.y = -1000;
-        });
-
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const particleCount = reduceMotion ? 15 : 45;
-
-        for (let i = 0; i < particleCount; i++) {
-          particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.8,
-            vy: (Math.random() - 0.5) * 0.8,
-            size: Math.random() * 2 + 1.5,
-            color: colors[i % colors.length]
-          });
-        }
-
-        function animate() {
-          ctx.clearRect(0, 0, width, height);
-
-          particles.forEach((p, index) => {
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0) p.x = width;
-            if (p.x > width) p.x = 0;
-            if (p.y < 0) p.y = height;
-            if (p.y > height) p.y = 0;
-
-            // Mouse interaction calculation
-            const dx = mouse.x - p.x;
-            const dy = mouse.y - p.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            let currentSize = p.size;
-            let alpha = 0.4;
-
-            if (distance < mouse.radius) {
-              alpha = 0.9;
-              currentSize = p.size * 1.8;
-
-              // Connect lines to mouse
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.strokeStyle = p.color;
-              ctx.globalAlpha = (1 - distance / mouse.radius) * 0.35;
-              ctx.lineWidth = 0.8;
-              ctx.stroke();
-            }
-
-            // Draw particle
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, currentSize, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = alpha;
-            ctx.shadowBlur = distance < mouse.radius ? 12 : 4;
-            ctx.shadowColor = p.color;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          });
-
-          requestAnimationFrame(animate);
-        }
-
-        animate();
-      })();
-
-
-      const revealObserver = ('IntersectionObserver' in window)
-        ? new IntersectionObserver((entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {
-          threshold: 0.08,
-          rootMargin: '0px 0px -30px 0px'
-        })
-        : null;
-
-      function observeRevealElements(elements) {
-        elements.forEach(element => {
-          if (element.classList.contains('is-visible')) return;
-
-          if (
-            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            !revealObserver
-          ) {
-            element.classList.add('is-visible');
-            return;
-          }
-
-          revealObserver.observe(element);
-        });
-      }
-
-      observeRevealElements(
-        document.querySelectorAll('.scroll-reveal')
-      );
-
+      renderArticles();
+    }
+    function filterArticles() {
+      searchQuery = document.getElementById('searchInput').value;
+      activeLevel = document.getElementById('levelFilter').value;
+      activeInstitution = document.getElementById('institutionFilter').value;
 
       renderArticles();
-      // ===== SciVault Splash Screen: 1.5 seconds =====
-      (() => {
-        const splash = document.getElementById('scivaultSplash');
-        if (!splash) return;
+    } function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-        window.setTimeout(() => {
-          splash.remove();
-        }, 1500);
-      })();
+    // Interactive Canvas Particles Implementation
+    (function initInteractiveParticles() {
+      const container = document.getElementById('heroParticles');
+      if (!container) return;
 
-    </script>
+      const canvas = document.createElement('canvas');
+      container.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+
+      let width, height;
+      let particles = [];
+      const mouse = { x: -1000, y: -1000, radius: 120 };
+
+      const colors = ['#A855F7', '#06B6D4', '#84CC16'];
+
+      function resize() {
+        width = canvas.width = container.offsetWidth;
+        height = canvas.height = container.offsetHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const particleCount = reduceMotion ? 15 : 45;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.8,
+          vy: (Math.random() - 0.5) * 0.8,
+          size: Math.random() * 2 + 1.5,
+          color: colors[i % colors.length]
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach((p, index) => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          // Mouse interaction calculation
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+
+          let currentSize = p.size;
+          let alpha = 0.4;
+
+          if (distance < mouse.radius) {
+            alpha = 0.9;
+            currentSize = p.size * 1.8;
+
+            // Connect lines to mouse
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = (1 - distance / mouse.radius) * 0.35;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+
+          // Draw particle
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, currentSize, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = alpha;
+          ctx.shadowBlur = distance < mouse.radius ? 12 : 4;
+          ctx.shadowColor = p.color;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+
+    const revealObserver = ('IntersectionObserver' in window)
+      ? new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.08,
+        rootMargin: '0px 0px -30px 0px'
+      })
+      : null;
+
+    function observeRevealElements(elements) {
+      elements.forEach(element => {
+        if (element.classList.contains('is-visible')) return;
+
+        if (
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+          !revealObserver
+        ) {
+          element.classList.add('is-visible');
+          return;
+        }
+
+        revealObserver.observe(element);
+      });
+    }
+
+    observeRevealElements(
+      document.querySelectorAll('.scroll-reveal')
+    );
+
+
+    renderArticles();
+    // ===== SciVault Splash Screen: 1.5 seconds =====
+    (() => {
+      const splash = document.getElementById('scivaultSplash');
+      if (!splash) return;
+
+      window.setTimeout(() => {
+        splash.remove();
+      }, 1500);
+    })();
+
+  </script>
 </body>
 
 </html>
