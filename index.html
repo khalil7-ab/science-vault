@@ -97,6 +97,85 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
     const auth = firebase.auth();
+    // =====================================
+    // SCIVAULT — ADMIN SOUND EFFECTS
+    // =====================================
+
+    let adminAudioContext = null;
+
+    function playAdminSound(type) {
+      try {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!adminAudioContext) {
+          adminAudioContext = new AudioContextClass();
+        }
+
+        if (adminAudioContext.state === "suspended") {
+          adminAudioContext.resume();
+        }
+
+        const now = adminAudioContext.currentTime;
+
+        function playTone(frequency, start, duration, volume = 0.07) {
+          const oscillator = adminAudioContext.createOscillator();
+          const gain = adminAudioContext.createGain();
+
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(frequency, now + start);
+
+          gain.gain.setValueAtTime(0.001, now + start);
+          gain.gain.exponentialRampToValueAtTime(
+            volume,
+            now + start + 0.015
+          );
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            now + start + duration
+          );
+
+          oscillator.connect(gain);
+          gain.connect(adminAudioContext.destination);
+
+          oscillator.start(now + start);
+          oscillator.stop(now + start + duration + 0.02);
+        }
+
+        if (type === "click") {
+          // صوت الضغط
+          playTone(650, 0, 0.08, 0.045);
+
+        } else if (type === "success") {
+          // صوت النجاح: نغمتان صاعدتان
+          playTone(660, 0, 0.13);
+          playTone(880, 0.14, 0.20);
+
+        } else if (type === "error") {
+          // صوت الخطأ: نغمتان منخفضتان
+          playTone(260, 0, 0.16);
+          playTone(190, 0.17, 0.22);
+        }
+
+      } catch (error) {
+        console.warn("Admin sound error:", error);
+      }
+    }
+
+    // =====================================
+    // END ADMIN SOUND EFFECTS
+    // =====================================
+    // عدم الاحتفاظ بجلسة المدير بعد إغلاق الصفحة
+    const adminAuthReady = auth
+      .setPersistence(firebase.auth.Auth.Persistence.NONE)
+      .then(() => auth.signOut())
+      .then(() => true)
+      .catch(error => {
+        console.error("Erreur de sécurisation admin :", error);
+        return false;
+      });
     const messaging = firebase.messaging();
 
 
@@ -145,6 +224,69 @@
         alert("Erreur : " + error.message);
       }
     }
+
+    // =====================================
+    // SCIVAULT — CINEMATIC OVERVIEW SOUND
+    // =====================================
+    let overviewAudioContext = null;
+
+    function playOverviewSound() {
+      try {
+        const AudioContextClass =
+          window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!overviewAudioContext) {
+          overviewAudioContext = new AudioContextClass();
+        }
+
+        const ctx = overviewAudioContext;
+
+        if (ctx.state === "suspended") {
+          ctx.resume();
+        }
+
+        const now = ctx.currentTime;
+
+        function note(freq, delay, duration, volume) {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + delay);
+          osc.frequency.exponentialRampToValueAtTime(
+            freq * 1.5,
+            now + delay + duration
+          );
+
+          gain.gain.setValueAtTime(0.001, now + delay);
+          gain.gain.exponentialRampToValueAtTime(
+            volume,
+            now + delay + 0.04
+          );
+          gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            now + delay + duration
+          );
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(now + delay);
+          osc.stop(now + delay + duration + 0.05);
+        }
+
+        // Sci-fi cinematic sound
+        note(220, 0, 0.35, 0.08);
+        note(440, 0.18, 0.45, 0.06);
+        note(660, 0.38, 0.55, 0.045);
+        note(880, 0.62, 0.65, 0.035);
+
+      } catch (error) {
+        console.warn("Overview sound error:", error);
+      }
+    }
     /* =====================================
    SCIVAULT — GENERAL VIEW CONTROLS
 ===================================== */
@@ -162,7 +304,10 @@
       // Restart all animations
       void overview.offsetWidth;
 
+
       overview.classList.add('active');
+      playOverviewSound();
+
       overview.setAttribute('aria-hidden', 'false');
 
       document.body.style.overflow = 'hidden';
@@ -1237,7 +1382,7 @@
 
       <!-- ✏️ بدل غير النص التالي ملي يكون إعلان جديد -->
       <p class="scivault-announcement-text">
-        15s au moins pour charger les pdfs !!
+        استعن بالله
       </p>
     </div>
   </div>
@@ -2574,10 +2719,10 @@ ${isAdminLoggedIn ? `
       }
     }
 
-    auth.onAuthStateChanged(async (user) => {
-      isAdminLoggedIn = await checkAdminRole(user);
+    auth.onAuthStateChanged(() => {
       renderArticles();
     });
+
 
     async function verifyAdminLogin(e) {
       e.preventDefault();
@@ -2589,32 +2734,59 @@ ${isAdminLoggedIn ? `
       errorMessage.classList.add('hidden');
 
       try {
+        const persistenceReady = await adminAuthReady;
+
+        if (!persistenceReady) {
+          throw new Error("Impossible de sécuriser la session.");
+        }
+
         const credential = await auth.signInWithEmailAndPassword(email, password);
         const authorized = await checkAdminRole(credential.user);
 
         if (!authorized) {
           await auth.signOut();
-          errorMessage.textContent = "Ce compte n'a pas les autorisations administrateur.";
+
+          playAdminSound("error");
+
+          errorMessage.textContent =
+            "Ce compte n'a pas les autorisations administrateur.";
+
           errorMessage.classList.remove('hidden');
           return;
         }
 
         isAdminLoggedIn = true;
+
+        playAdminSound("success");
+
         closeModal('adminAuthModal');
         openModal('addArticleModal');
         renderArticles();
 
       } catch (error) {
         console.error(error);
-        errorMessage.textContent = "Connexion impossible. Vérifiez vos identifiants.";
+
+        playAdminSound("error");
+
+        errorMessage.textContent =
+          "Connexion impossible. Vérifiez vos identifiants.";
+
         errorMessage.classList.remove('hidden');
       }
     }
 
+    async function requestAdminAccess() {
+      playAdminSound("click");
 
-    function requestAdminAccess() {
-      if (isAdminLoggedIn) openModal('addArticleModal');
-      else openModal('adminAuthModal');
+      isAdminLoggedIn = false;
+
+      try {
+        await auth.signOut();
+        openModal('adminAuthModal');
+      } catch (error) {
+        console.error("Erreur de déconnexion :", error);
+        openModal('adminAuthModal');
+      }
     }
     function setSubjectFilter(s) { activeSubject = s; renderSubjectTags(); renderArticles(); }
 
